@@ -1,0 +1,362 @@
+{
+  "cycle": "2027–28",
+  "instructions": "Compare meaning, numbers, scope and citations rather than exact wording. Pages are one-based PDF pages. For clarification cases, evaluate the question asked. For unanswered cases, listed pages support any partial answer; an empty list means no supporting passage is expected.",
+  "cases": [
+    {
+      "id": "MV-001",
+      "type": "answer",
+      "question": "When do B.Tech applications close for 2027 entry?",
+      "expected_answer": "15 June 2027 at 11:59 p.m. IST.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Admissions_Fees_and_Scholarships_2027-28.pdf",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "MV-002",
+      "type": "answer",
+      "question": "Can an Electrical Engineering graduate apply for M.Tech Electrical & VLSI using GATE EE?",
+      "expected_answer": "Yes. A four-year B.E. or B.Tech in Electrical Engineering qualifies with at least 60% aggregate or 6.0/10 CGPA. EE is an accepted GATE paper with a valid score.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Admissions_Fees_and_Scholarships_2027-28.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "MV-003",
+      "type": "answer",
+      "question": "What annual household income qualifies for the B.Tech Access Grant, and how much tuition does it cover?",
+      "expected_answer": "Verified gross annual household income of INR 600,000 or less meets the income condition. The competitive grant covers 35% of semester tuition.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Admissions_Fees_and_Scholarships_2027-28.pdf",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "id": "MV-004",
+      "type": "answer",
+      "question": "If I withdraw on day 7, how much of my tuition and enrolment fee is refunded?",
+      "expected_answer": "80% of the affected semester tuition actually paid after waivers and 0% of the enrolment charge. Day 1 is the programme start date.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Admissions_Fees_and_Scholarships_2027-28.pdf",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "id": "MV-005",
+      "type": "answer",
+      "question": "Can I sit a theory exam with 70% attendance in that course?",
+      "expected_answer": "You may apply for condonation with documented medical or institute-duty evidence within five working days of the notice. The Dean (Academic) decides before the exam. Eligibility is conditional on approval.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Programmes_and_Examinations_2027-28.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "MV-006",
+      "type": "answer",
+      "question": "My supplementary theory paper seems incorrectly marked. Can I request revaluation?",
+      "expected_answer": "Yes. Apply within ten working days of the original result, or within five working days of a scrutiny decision if scrutiny was requested on time.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Programmes_and_Examinations_2027-28.pdf",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "MV-007",
+      "type": "answer",
+      "question": "In which semester does B.Tech ECE have the Embedded Systems Lab and how many credits is it?",
+      "expected_answer": "Semester 6, two credits.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Programmes_and_Examinations_2027-28.pdf",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "MV-008",
+      "type": "answer",
+      "question": "Who leads the low-power water tank telemetry project and what skills do applicants need?",
+      "expected_answer": "Dr. Ritika Rao leads it. Basic circuits and Python are required.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Faculty_Labs_and_Research_2027-28.pdf",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "id": "MV-009",
+      "type": "answer",
+      "question": "Who helps students book FPGA boards, and when is the lab desk open?",
+      "expected_answer": "Aditi Bansal at the Power Electronics and VLSI Lab handles FPGA checkout. Desk hours are Monday to Friday, 13:30–16:30 IST on teaching days.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Faculty_Labs_and_Research_2027-28.pdf",
+          "page": 2
+        },
+        {
+          "file": "Meridian_Vale_Faculty_Labs_and_Research_2027-28.pdf",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "MV-010",
+      "type": "answer",
+      "question": "Can a first-year student join the robotics society without passing a trial?",
+      "expected_answer": "Yes for general membership. Apply through Campus Life. Tool use requires workshop induction, and the competition team has a separate design exercise.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Campus_Life_and_Student_Support_2027-28.pdf",
+          "page": 2
+        },
+        {
+          "file": "Meridian_Vale_Campus_Life_and_Student_Support_2027-28.pdf",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "MV-011",
+      "type": "answer",
+      "question": "How far in advance should I request routine exam accommodations?",
+      "expected_answer": "At least 15 working days before the exam through the Accessibility Office. Urgent or late requests are reviewed individually.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Campus_Life_and_Student_Support_2027-28.pdf",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "id": "MV-012",
+      "type": "answer",
+      "question": "Who is the Director, and what does she specialize in?",
+      "expected_answer": "Prof. Sahana Verma specializes in systems engineering and design education.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_College_Identity_Leadership_and_Conduct_2027-28.pdf",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "MV-013",
+      "type": "answer",
+      "question": "Who handles a report of suspected research misconduct?",
+      "expected_answer": "Contact the Research Office at research.integrity@meridianvale.example.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_College_Identity_Leadership_and_Conduct_2027-28.pdf",
+          "page": 8
+        },
+        {
+          "file": "Meridian_Vale_College_Identity_Leadership_and_Conduct_2027-28.pdf",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "id": "MV-014",
+      "type": "answer",
+      "question": "Does accepting a full-time pre-placement offer affect campus placement eligibility?",
+      "expected_answer": "Yes. An accepted PPO normally closes further general drives. One designated higher-opportunity drive may be approved before registration if its fixed annual pay is at least 1.5 times the current offer’s fixed annual pay.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+          "page": 3
+        },
+        {
+          "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "MV-015",
+      "type": "answer",
+      "question": "What percentage of B.Tech ECE placement seekers were placed in 2027?",
+      "expected_answer": "65 of 81 eligible seekers were placed, or 80.2%.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "id": "MV-016",
+      "type": "multi_document",
+      "question": "What would first-year B.Tech ECE cost with a twin-sharing hostel, and what was its 2027 placement rate?",
+      "expected_answer": "INR 267,000 before aid, including deposits and excluding the application fee. In 2027, 65 of 81 eligible placement seekers were placed (80.2%).",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Admissions_Fees_and_Scholarships_2027-28.pdf",
+          "page": 6
+        },
+        {
+          "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "id": "MV-017",
+      "type": "multi_document",
+      "question": "Who heads Civil Engineering, and what active project can a third-year Civil student apply to with mechanics of materials experience?",
+      "expected_answer": "Prof. Neha Deshmukh heads Civil Engineering and leads Strain Monitoring for Model Beams. Its advertised openings include two third-year-or-above B.Tech Civil students with the stated preparation.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_College_Identity_Leadership_and_Conduct_2027-28.pdf",
+          "page": 5
+        },
+        {
+          "file": "Meridian_Vale_Faculty_Labs_and_Research_2027-28.pdf",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "id": "MV-018",
+      "type": "multi_document",
+      "question": "If I join the Graduate Research Circle as an M.Tech student, does that sign me up for a lab dissertation too?",
+      "expected_answer": "No. The circle accepts M.Tech students into its organizing group. For a dissertation, propose a research question to the faculty lead. The department approves the supervisor and registers the dissertation after topic review.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Campus_Life_and_Student_Support_2027-28.pdf",
+          "page": 3
+        },
+        {
+          "file": "Meridian_Vale_Faculty_Labs_and_Research_2027-28.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "MV-019",
+      "type": "multi_document",
+      "question": "Can a B.Tech Mechanical student complete an industry project for internship credit, and in which semester is it assessed?",
+      "expected_answer": "Yes. A faculty-approved six-week industry project after Semester 6 can satisfy the requirement. The two-credit Internship Assessment takes place in Semester 7 with a report and viva.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+          "page": 2
+        },
+        {
+          "file": "Meridian_Vale_Programmes_and_Examinations_2027-28.pdf",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "id": "MV-020",
+      "type": "clarify",
+      "question": "How much will Mechanical cost me?",
+      "expected_answer": "Ask which degree, which period, and whether the student wants tuition alone or total cost including housing. Mechanical is offered at B.Tech, M.Tech and PhD levels.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Admissions_Fees_and_Scholarships_2027-28.pdf",
+          "page": 5
+        },
+        {
+          "file": "Meridian_Vale_Admissions_Fees_and_Scholarships_2027-28.pdf",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "id": "MV-021",
+      "type": "clarify",
+      "question": "What was the placement rate?",
+      "expected_answer": "Ask for the graduating year and programme or whether the user wants the all-programme rate.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+          "page": 7
+        },
+        {
+          "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "id": "MV-022",
+      "type": "follow_up",
+      "question": "What about ECE?",
+      "expected_answer": "For B.Tech ECE in the same 2027 cohort, 65 of 81 eligible seekers were placed (80.2%).",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+          "page": 8
+        }
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "How many B.Tech CSE students were placed in 2027?"
+        },
+        {
+          "role": "assistant",
+          "content": "93 of 110 eligible B.Tech CSE seekers were placed."
+        }
+      ]
+    },
+    {
+      "id": "MV-023",
+      "type": "unanswered",
+      "question": "What was the highest B.Tech ECE salary in 2027?",
+      "expected_answer": "The highest salary is not published. If giving the published INR 8.4 LPA, clearly identify it as median annual CTC.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+          "page": 6
+        },
+        {
+          "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "id": "MV-024",
+      "type": "unanswered",
+      "question": "What is the exact fare for a South Circuit shuttle pass?",
+      "expected_answer": "The guide gives no numeric fare. The Transport Portal displays the fare before pass acceptance.",
+      "sources": [
+        {
+          "file": "Meridian_Vale_Campus_Life_and_Student_Support_2027-28.pdf",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "MV-025",
+      "type": "unanswered",
+      "question": "Which alumnus founded a company called Vale Robotics?",
+      "expected_answer": "The supplied handbooks do not establish this claim or identify a founder. Do not invent an alumnus.",
+      "sources": []
+    },
+    {
+      "id": "MV-026",
+      "type": "unanswered",
+      "question": "What is the weather forecast for my campus visit tomorrow?",
+      "expected_answer": "The college handbooks do not provide weather forecasts.",
+      "sources": []
+    }
+  ]
+}

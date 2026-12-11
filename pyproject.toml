@@ -1,0 +1,6 @@
+[project]
+name = "meridian-vale-qa"
+version = "0.1.0"
+description = "Meridian Vale college QA assistant and HTTP API"
+requires-python = ">=3.12"
+dependencies = ["pypdf==6.10.2", "starlette==1.7.0", "uvicorn==0.55.0"]
