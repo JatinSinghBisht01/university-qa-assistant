@@ -50,6 +50,7 @@ def main():
     results = []
     counts = Counter()
     by_type = defaultdict(Counter)
+    dimension_counts = defaultdict(Counter)
     for case in cases:
         result = evaluate(case, judge)
         results.append(result)
@@ -57,11 +58,19 @@ def main():
         counts[outcome] += 1
         by_type[case["type"]][outcome] += 1
         detail = result.get("error") or result["judge"]["reason"]
+        failed = []
+        for dimension, passed in result.get("dimensions", {}).items():
+            dimension_counts[dimension]["pass" if passed else "fail"] += 1
+            if not passed:
+                failed.append(dimension)
+        if failed:
+            detail = f"{', '.join(failed)}. {detail}"
         print(f"{case['id']} {outcome.upper()} — {detail}", flush=True)
 
     report = {"started_at": stamp.isoformat(), "dataset": str(dataset.relative_to(ROOT)),
               "answer_model": model, "judge_model": judge, "total": len(results),
-              "counts": dict(counts), "by_type": dict(by_type), "results": results}
+              "counts": dict(counts), "by_type": dict(by_type),
+              "dimension_counts": dict(dimension_counts), "results": results}
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{counts['pass']}/{len(results)} passed, {counts['fail']} failed, {counts['error']} errors")

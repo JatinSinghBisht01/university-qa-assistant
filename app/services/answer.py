@@ -11,11 +11,11 @@ from app.services.structured_facts import attendance_fact, department_head_fact,
 
 
 # Demonstrations use invented example records, never live handbook evidence.
-def demonstration(question, excerpt, status, claim="", clarification=""):
+def demonstration(question, excerpt, status, claim="", clarification="", missing=""):
     request = {"question": question, "excerpts": [{"source": 1, "text": excerpt}]}
-    response = {"status": status, "clarification": clarification, "claims": []}
+    response = {"status": status, "clarification": clarification, "missing_detail": missing, "claims": []}
     if claim:
-        response["claims"].append({"claim": claim, "source": 1, "quote": excerpt})
+        response["claims"].append({"claim": claim, "source": 1, "quote": excerpt, "required": True})
     return request, response
 
 
@@ -29,7 +29,8 @@ ANSWER_EXAMPLES = [
                   "Mechanical Engineering is available at B.Tech and M.Tech levels.", "clarify",
                   clarification="Which degree are you considering, and do you want tuition or the total with housing?"),
     demonstration("When does the example club meet and who leads it?",
-                  "The example club meets on Fridays.", "partial", "The club meets on Fridays."),
+                  "The example club meets on Fridays.", "partial", "The club meets on Fridays.",
+                  missing="Who leads the club"),
 ]
 
 
@@ -142,10 +143,10 @@ def answer(question, history=()):
 def answer_from_passages(query, *, context=None):
     passages = index().retrieve(query, k=8, context=context) if context else index().retrieve(query, k=8)
     schema = obj({"status": {"enum": ["answer", "partial", "clarify", "missing"]},
-                  "clarification": STRING,
+                  "clarification": STRING, "missing_detail": STRING,
                   "claims": {"type": "array", "items": obj({
                       "claim": STRING, "source": {"type": "integer", "minimum": 1, "maximum": len(passages)},
-                      "quote": STRING})}})
+                      "quote": STRING, "required": {"type": "boolean"}})}})
     result = chat(
         "Answer the standalone question about Meridian Vale using only the numbered excerpts. "
         "Use demonstrations only for format. Address the question directly, with the key fact first. "
@@ -155,7 +156,7 @@ def answer_from_passages(query, *, context=None):
         "cost scopes materially change the answer; ask one specific question. Choose missing if "
         "the requested fact is unavailable or outside the college domain. A related number "
         "(e.g. median instead of highest) is insufficient. For a compound question with only "
-        "some answers supported, choose partial. For answer or partial, return one short factual "
+        "some answers supported, choose partial and name the missing detail in missing_detail. Mark each claim required only if it answers a requested detail. Omit unrelated facts. For answer or partial, return one short factual "
         "claim per item, its supporting source number and an exact, contiguous supporting quote "
         "from that source. If an eligibility rule has an exception that could apply, state it with the approval and deadline conditions. Preserve units, dates and denominators. Leave unused fields empty.",
         {"question": query, "request_context": context or query, "excerpts": [{"source": i, "text": p["text"]}
@@ -165,22 +166,32 @@ def answer_from_passages(query, *, context=None):
         return {"status": status, "reply": result["clarification"], "sources": []}
     sources = []
     lines = []
+    rejected_required = []
     if status in ("answer", "partial"):
         for item in result.get("claims", []):
             n = item.get("source")
             quote = item.get("quote", "").strip()
             claim = item.get("claim", "").strip()
             if type(n) is not int or not 1 <= n <= len(passages) or not quote or not claim:
-                status = "partial"
+                if item.get("required", True):
+                    rejected_required.append(claim)
                 continue
             passage = passages[n - 1]
             if " ".join(quote.split()) not in " ".join(passage["text"].split()):
-                status = "partial"
+                if item.get("required", True):
+                    rejected_required.append(claim)
                 continue
             sources.append({key: passage[key] for key in ("file", "page", "section")} | {"quote": quote})
             lines.append(f"{claim} [{len(sources)}]")
     if not lines:
         return {"status": "missing", "reply": MISSING, "sources": []}
-    if status == "partial":
-        lines.append("The retrieved passages support only part of the request.")
+    missing_detail = result.get("missing_detail", "").strip()
+    if rejected_required or missing_detail:
+        status = "partial"
+    if missing_detail:
+        lines.append(f"Couldn’t verify this requested detail: {missing_detail}")
+    elif rejected_required:
+        lines.append("One or more requested details lacked a verifiable citation.")
+    elif status == "partial":
+        lines.append("I couldn’t verify every requested detail.")
     return {"status": status, "reply": "\n".join(lines), "sources": sources}

@@ -52,6 +52,13 @@
     },
     {
       "id": "MV-005",
+      "assertions": {
+        "reply_patterns": [
+          "condonation",
+          "five working days|5 working days",
+          "approval|approv\\w*|decides"
+        ]
+      },
       "type": "answer",
       "question": "Can I sit a theory exam with 70% attendance in that course?",
       "expected_answer": "You may apply for condonation with documented medical or institute-duty evidence within five working days of the notice. The Dean (Academic) decides before the exam. Eligibility is conditional on approval.",
@@ -132,6 +139,11 @@
     },
     {
       "id": "MV-011",
+      "assertions": {
+        "reply_patterns": [
+          "\\b15 working days\\b"
+        ]
+      },
       "type": "answer",
       "question": "How far in advance should I request routine exam accommodations?",
       "expected_answer": "At least 15 working days before the exam through the Accessibility Office. Urgent or late requests are reviewed individually.",
@@ -188,6 +200,19 @@
     },
     {
       "id": "MV-015",
+      "assertions": {
+        "reply_patterns": [
+          "\\b80\\.2\\s*%",
+          "\\b65\\b",
+          "\\b81\\b"
+        ],
+        "citation_patterns": [
+          [
+            "BT-ECE|B\\.Tech ECE",
+            "80\\.2\\s*%"
+          ]
+        ]
+      },
       "type": "answer",
       "question": "What percentage of B.Tech ECE placement seekers were placed in 2027?",
       "expected_answer": "65 of 81 eligible seekers were placed, or 80.2%.",
@@ -200,6 +225,22 @@
     },
     {
       "id": "MV-016",
+      "assertions": {
+        "reply_patterns": [
+          "\\b267,?000\\b",
+          "\\b80\\.2\\s*%"
+        ],
+        "citation_patterns": [
+          [
+            "BT-ECE|B\\.Tech ECE",
+            "80\\.2\\s*%"
+          ],
+          [
+            "267,?000",
+            "twin.sharing"
+          ]
+        ]
+      },
       "type": "multi_document",
       "question": "What would first-year B.Tech ECE cost with a twin-sharing hostel, and what was its 2027 placement rate?",
       "expected_answer": "INR 267,000 before aid, including deposits and excluding the application fee. In 2027, 65 of 81 eligible placement seekers were placed (80.2%).",
@@ -216,6 +257,18 @@
     },
     {
       "id": "MV-017",
+      "assertions": {
+        "reply_patterns": [
+          "Neha Deshmukh",
+          "Strain Monitoring for Model Beams"
+        ],
+        "citation_patterns": [
+          [
+            "Head of Civil Engineering",
+            "Neha Deshmukh"
+          ]
+        ]
+      },
       "type": "multi_document",
       "question": "Who heads Civil Engineering, and what active project can a third-year Civil student apply to with mechanics of materials experience?",
       "expected_answer": "Prof. Neha Deshmukh heads Civil Engineering and leads Strain Monitoring for Model Beams. Its advertised openings include two third-year-or-above B.Tech Civil students with the stated preparation.",
@@ -296,6 +349,20 @@
     },
     {
       "id": "MV-022",
+      "assertions": {
+        "reply_patterns": [
+          "\\b65\\b",
+          "\\b81\\b",
+          "\\b2027\\b"
+        ],
+        "citation_patterns": [
+          [
+            "BT-ECE|B\\.Tech ECE",
+            "65",
+            "81"
+          ]
+        ]
+      },
       "type": "follow_up",
       "question": "What about ECE?",
       "expected_answer": "For B.Tech ECE in the same 2027 cohort, 65 of 81 eligible seekers were placed (80.2%).",
