@@ -33,12 +33,12 @@ def placement_fact(part, query, rows):
     """Use the clause for the metric and the full question for shared cohort details."""
     if not re.search(
         r"\b(?:placement rate|placement percentage|percent(?:age)? .{0,65}placed|"
-        r"how many .{0,95}placed|median (?:CTC|salary)|(?:highest|average|maximum) (?:[^?.,]{1,55} )?(?:salary|CTC)|"
+        r"how many .{0,95}placed|median (?:CTC|salary)|(?:highest|average|maximum) (?:[^?,]{1,55} )?(?:salary|CTC)|"
         r"(?:number|count) of .{0,45}placed|how many .{0,45}(?:eligible seekers|placement seekers))\b",
         part, re.I,
     ):
         return None
-    if re.search(r"\b(?:highest|average|maximum) (?:[^?.,]{1,55} )?(?:salary|CTC)\b", part, re.I):
+    if re.search(r"\b(?:highest|average|maximum) (?:[^?,]{1,55} )?(?:salary|CTC)\b", part, re.I):
         return unresolved("missing", "The published placement tables give median CTC. "
                           "I couldn’t verify the requested salary statistic.")
     years = set(re.findall(r"\b20\d{2}\b", part) or re.findall(r"\b20\d{2}\b", query))

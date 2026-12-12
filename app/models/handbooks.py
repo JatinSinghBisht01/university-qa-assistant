@@ -1,4 +1,5 @@
 """Hybrid retrieval over the persisted Meridian Vale index."""
+from contextlib import closing
 import json
 import math
 import re
@@ -22,7 +23,7 @@ def keywords(question):
 
 class Retriever:
     def __init__(self, path=INDEX):
-        with sqlite3.connect(path.as_uri() + "?mode=ro", uri=True) as db:
+        with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
             db.row_factory = sqlite3.Row
             self.meta = dict(db.execute("SELECT key,value FROM metadata"))
             self.rows = {}
@@ -34,20 +35,34 @@ class Retriever:
                 self.rows[item["id"]] = item
         self.path = path
 
-    def retrieve(self, question, k=5):
+    def retrieve(self, question, k=5, *, context=None):
         if not question.strip() or k < 1:
             raise ValueError("Provide a question and a positive result limit")
-        # Give each independent question in a compound request a chance to surface evidence.
-        parts = re.split(r"\s+and\s+(?=(?:what|how|who|when|where|which|can|does|is)\b)",
-                         question.strip(), flags=re.I)
-        rankings = self.rank_many(parts)
+        queries = [question]
+        if context and context != question:
+            queries.append(f"{question}\nFull request: {context}")
+        rankings = self.rank_many(queries)
         ids = []
         for group in zip(*rankings):
             for passage_id in group:
                 if passage_id not in ids:
                     ids.append(passage_id)
-                if len(ids) == k:
-                    return [self.rows[i] for i in ids]
+                if len(ids) >= k:
+                    break
+            if len(ids) >= k:
+                break
+
+        # Expand only adjacent text within the same named subsection and page.
+        for passage_id in tuple(ids):
+            passage = self.rows[passage_id]
+            if passage["kind"] != "text" or not passage["subsection"]:
+                continue
+            scope = ("file", "page", "section", "subsection")
+            for neighbor_id in (passage_id - 1, passage_id + 1):
+                neighbor = self.rows.get(neighbor_id)
+                if (neighbor and neighbor["kind"] == "text" and neighbor_id not in ids
+                        and all(neighbor[key] == passage[key] for key in scope)):
+                    ids.append(neighbor_id)
         return [self.rows[i] for i in ids]
 
     def rank_many(self, questions):
@@ -58,7 +73,7 @@ class Retriever:
         if any(str(batch[key]) != self.meta[key] for key in ("dimension", "revision")):
             raise ValueError("Query embedding model differs from the index. Rebuild the index.")
         ranked = []
-        with sqlite3.connect(self.path.as_uri() + "?mode=ro", uri=True) as db:
+        with closing(sqlite3.connect(self.path.as_uri() + "?mode=ro", uri=True)) as db:
             for question, vector in zip(questions, batch["vectors"], strict=True):
                 norm = math.hypot(*vector)
                 if not norm:
@@ -74,7 +89,7 @@ class Retriever:
                     for rank, passage_id in enumerate(ranking, 1):
                         scores[passage_id] = scores.get(passage_id, 0) + 1 / (20 + rank)
                 # Degree names, branch codes and cohort years disambiguate similar rows.
-                anchors = re.findall(r"\b(?:B\.Tech|M\.Tech|PhD|20\d{2}|CSE|ECE|VLSI|BT-[A-Z]+|MT-[A-Z-]+)\b",
+                anchors = re.findall(r"\b(?:B\.Tech|M\.Tech|PhD|20\d{2}|CSE|ECE|VLSI|FPGA|BT-[A-Z]+|MT-[A-Z-]+)\b",
                                      question, flags=re.I)
                 head = re.search(r"\bhead of ([a-z ]+? engineering)\b", interpret_text(question), re.I)
                 if head:
