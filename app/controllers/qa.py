@@ -1,0 +1,51 @@
+"""HTTP controllers for answering questions and grading saved replies."""
+import os
+
+from starlette.concurrency import run_in_threadpool
+from starlette.requests import Request
+from starlette.responses import JSONResponse
+
+from app.models.exchanges import load_exchange
+from app.services.evaluation import grade, reference_case
+from app.services.exchanges import record_answer
+from app.views.json_api import error_response, read_body
+
+
+async def ask(request: Request) -> JSONResponse:
+    payload = await read_body(request)
+    if payload is None:
+        return error_response("Expected a JSON object.", 400)
+    if not isinstance(payload.get("question"), str) or not payload["question"].strip():
+        return error_response("Provide a non-empty question string.", 422)
+    history = payload.get("history", [])
+    if not isinstance(history, list) or not all(
+        isinstance(turn, dict) and turn.get("role") in ("user", "assistant")
+        and isinstance(turn.get("content"), str) for turn in history
+    ):
+        return error_response("History must be a list of user or assistant messages with text content.", 422)
+    exchange = await run_in_threadpool(record_answer, payload["question"], history)
+    if "error" in exchange:
+        return JSONResponse({"exchange_id": exchange["id"], "error": exchange["error"]}, status_code=503)
+    return JSONResponse(exchange["response"] | {"exchange_id": exchange["id"]})
+
+
+async def evaluate_exchange(request: Request) -> JSONResponse:
+    payload = await read_body(request)
+    if payload is None or not isinstance(payload.get("exchange_id"), str):
+        return error_response("Provide an exchange_id in a JSON object.", 422)
+    exchange = await run_in_threadpool(load_exchange, payload["exchange_id"])
+    if exchange is None:
+        return error_response("Exchange not found.", 404)
+    if "response" not in exchange:
+        return error_response("The saved request has no answer to grade.", 409)
+    try:
+        case = reference_case(exchange, payload)
+    except ValueError as exc:
+        return error_response(str(exc), 422)
+    judge = os.getenv("OLLAMA_JUDGE_MODEL") or os.getenv("OLLAMA_MODEL", "llama3.2")
+    try:
+        score = await run_in_threadpool(grade, case, exchange["response"], judge)
+    except (RuntimeError, ValueError) as exc:
+        return error_response(str(exc), 503)
+    return JSONResponse({"exchange_id": exchange["id"], "case_id": case.get("id"),
+                         "answer_model": exchange["answer_model"], "judge_model": judge} | score)

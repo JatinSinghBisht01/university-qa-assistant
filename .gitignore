@@ -48,3 +48,5 @@ coverage.xml
 # Tutorial/reference materials
 KnowledgeGraphRag - Colab.pdf
 KnowledgeGraphRag-2.ipynb
+
+qa_exchanges.sqlite3

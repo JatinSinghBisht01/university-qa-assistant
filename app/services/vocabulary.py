@@ -1,8 +1,9 @@
 """Normalize known user expressions without rewriting their stored evidence."""
-from pathlib import Path
 import re
 
-TERMS = Path(__file__).resolve().parents[1] / "vocabulary/college_terms.tsv"
+from app.config import RESOURCES
+
+TERMS = RESOURCES / "college_terms.tsv"
 
 
 def load_aliases():

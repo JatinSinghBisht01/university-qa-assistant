@@ -73,7 +73,7 @@ def extract_page(page):
 def main():
     sources = sorted((ROOT / "data").glob("*.pdf"))
     if not sources:
-        raise SystemExit("No PDFs found in data/")
+        raise SystemExit("No PDFs found in offline/data/")
     output = ROOT / "extracted" / "pages.jsonl"
     output.parent.mkdir(exist_ok=True)
     count = 0
