@@ -1,6 +1,7 @@
 """Hybrid retrieval over the persisted Meridian Vale index."""
 from contextlib import closing
 from dataclasses import dataclass
+from datetime import datetime
 import json
 import math
 import re
@@ -45,6 +46,29 @@ class Retriever:
     def records(self):
         """Return handbook records for exact lookup and citation."""
         return tuple(row.copy() for row in self._rows.values())
+
+    def coverage(self):
+        """Read edition labels and dated statements from the published corpus."""
+        editions = set()
+        snapshots = []
+        placement_cutoffs = []
+        for row in self._rows.values():
+            if row["academic_year"]:
+                editions.add(row["academic_year"])
+            text = row["text"]
+            for label, dates in (("snapshot", snapshots), ("reporting cutoff", placement_cutoffs)):
+                match = re.search(rf"\b{label}: (\d{{1,2}} [A-Za-z]+ \d{{4}})", text, re.I)
+                if match:
+                    # Handbook dates use English month names.
+                    try:
+                        dates.append(datetime.strptime(match[1], "%d %B %Y").date())
+                    except ValueError:
+                        continue
+        return {
+            "academic_years": sorted(editions),
+            "latest_document_snapshot": max(snapshots).isoformat() if snapshots else None,
+            "latest_placement_reporting_cutoff": max(placement_cutoffs).isoformat() if placement_cutoffs else None,
+        }
 
     def retrieve(self, queries, k=5):
         """Rank each prepared query and interleave its strongest results."""

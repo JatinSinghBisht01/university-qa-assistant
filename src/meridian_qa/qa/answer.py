@@ -6,6 +6,7 @@ import re
 from meridian_qa.guardrails import validate_answer
 from meridian_qa.retrieval.handbooks import Retriever
 from meridian_qa.qa.vocabulary import interpret_text
+from meridian_qa.qa.welcome import WELCOME_REPLY, split_greeting
 from meridian_qa.qa.intent import clarification, fee_clarification
 from meridian_qa.llm.client import STRING, chat, obj
 from meridian_qa.qa.evidence import prioritize, search_evidence
@@ -88,7 +89,10 @@ def catalogue_answer(question):
 
 def answer(question, history=()):
     """Accept chronological user/assistant messages. Return status, reply and evidence."""
-    question = interpret_text(question.strip())
+    greeted, remainder = split_greeting(question.strip())
+    if greeted and not any(character.isalnum() for character in remainder):
+        return {"status": "answer", "kind": "welcome", "reply": WELCOME_REPLY, "sources": []}
+    question = interpret_text(remainder)
     if not question:
         raise ValueError("Enter a question.")
     if catalogue := catalogue_answer(question):

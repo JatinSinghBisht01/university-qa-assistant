@@ -1,4 +1,5 @@
 """HTTP controllers for answering questions and grading saved replies."""
+import sqlite3
 
 from starlette.concurrency import run_in_threadpool
 from starlette.requests import Request
@@ -6,9 +7,18 @@ from starlette.responses import JSONResponse
 
 from meridian_qa.llm.settings import model_settings
 from meridian_qa.memory.store import load_exchange
+from meridian_qa.qa.answer import index
 from meridian_qa.qa.evaluation import grade, reference_case
 from meridian_qa.memory.service import record_answer
 from meridian_qa.api.json_api import error_response, read_body
+
+
+async def coverage(request: Request) -> JSONResponse:
+    try:
+        data = await run_in_threadpool(lambda: index().coverage())
+    except (OSError, sqlite3.Error, ValueError):
+        return error_response("The handbook index is unavailable.", 503)
+    return JSONResponse(data)
 
 
 async def ask(request: Request) -> JSONResponse:

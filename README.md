@@ -217,6 +217,15 @@ citations, and saved-reply grading. Set `MERIDIAN_QA_API_URL` for an API address
 other than `http://127.0.0.1:8000`. See `config/.env.example` for the model and API
 environment settings.
 
+The welcome screen uses the browser’s timezone for its greeting and offers
+clickable sample questions. A greeting on its own gets a short guide to the
+assistant’s topics. A greeting followed by a question continues through QA.
+
+`GET /coverage` reads the published index for handbook editions, the latest
+explicitly dated guide snapshot, and the placement reporting cutoff. The UI
+displays those dates with separate labels because policies and reports can
+have different effective dates.
+
 ## Build and publish the index
 
 From the project root:
