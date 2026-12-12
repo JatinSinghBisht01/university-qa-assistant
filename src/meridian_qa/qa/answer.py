@@ -11,6 +11,10 @@ from meridian_qa.qa.intent import clarification, fee_clarification
 from meridian_qa.llm.client import STRING, chat, obj
 from meridian_qa.qa.evidence import prioritize, search_evidence
 from meridian_qa.qa.policy_facts import policy_fact
+from meridian_qa.qa.project_eligibility import project_eligibility_fact
+from meridian_qa.qa.programme_links import programme_fact
+from meridian_qa.qa.directory_links import directory_fact
+from meridian_qa.qa.relationships import project_relationship_fact
 from meridian_qa.qa.structured_facts import (admissions_fact, attendance_fact, curriculum_fact,
                                            department_head_fact, placement_fact, unresolved)
 
@@ -117,14 +121,18 @@ def answer(question, history=()):
             return catalogue
     query = interpret_text(query)
     rows = index().records()
+    if eligibility := project_eligibility_fact(query, rows):
+        return eligibility
     parts = re.split(r"(?:,?\s+and\s+|[?;]\s*)(?=(?:what|how|who|when|where|which|in which|can|does|is)\b)",
                      query, flags=re.I)
     facts = []
     for part in parts:
-        fact = (placement_fact(part, query, rows) or department_head_fact(part, rows)
+        fact = (curriculum_fact(part, query, rows) or programme_fact(part, query, rows)
+                or placement_fact(part, query, rows) or department_head_fact(part, rows)
                 or attendance_fact(part, rows) or admissions_fact(part, rows)
-                or curriculum_fact(part, query, rows) or policy_fact(part, query, rows))
-        if fact is None and (prompt := fee_clarification(part, query)):
+                or project_relationship_fact(part, query, rows)
+                or policy_fact(part, query, rows) or directory_fact(part, query, rows))
+        if (fact is None or re.search(r"\btuition\b", part, re.I)) and (prompt := fee_clarification(part, query)):
             fact = unresolved("clarify", prompt)
         facts.append(fact)
     if len(parts) > 1 or any(fact is not None for fact in facts):
