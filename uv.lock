@@ -45,7 +45,7 @@ wheels = [
 [[package]]
 name = "meridian-vale-qa"
 version = "0.1.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "pypdf" },
     { name = "starlette" },
