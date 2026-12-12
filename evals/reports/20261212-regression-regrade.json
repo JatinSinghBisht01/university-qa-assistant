@@ -1,0 +1,1443 @@
+{
+  "started_at": "2026-12-12T14:19:52.783224+00:00",
+  "dataset": "app/resources/qa_cases.json",
+  "answer_model": "llama3.2",
+  "judge_model": "llama3.2",
+  "total": 26,
+  "counts": {
+    "fail": 15,
+    "pass": 10,
+    "error": 1
+  },
+  "by_type": {
+    "answer": {
+      "fail": 11,
+      "pass": 4
+    },
+    "multi_document": {
+      "error": 1,
+      "fail": 3
+    },
+    "clarify": {
+      "pass": 2
+    },
+    "follow_up": {
+      "fail": 1
+    },
+    "unanswered": {
+      "pass": 4
+    }
+  },
+  "dimension_counts": {
+    "answer_content": {
+      "fail": 12,
+      "pass": 13
+    },
+    "citation_support": {
+      "fail": 11,
+      "pass": 14
+    },
+    "response_status": {
+      "fail": 14,
+      "pass": 11
+    }
+  },
+  "results": [
+    {
+      "case": {
+        "id": "MV-001",
+        "type": "answer",
+        "question": "When do B.Tech applications close for 2027 entry?",
+        "expected_answer": "15 June 2027 at 11:59 p.m. IST.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Admissions_Fees_and_Scholarships_2027-28.pdf",
+            "page": 1
+          }
+        ]
+      },
+      "response": {
+        "status": "missing",
+        "reply": "I couldn’t verify that information in the retrieved Meridian Vale handbook passages.",
+        "sources": []
+      },
+      "outcome": "fail",
+      "checks": {
+        "status_ok": false,
+        "answer_has_citations": false,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": false,
+        "citation_support": false,
+        "response_status": false
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 0,
+      "judge": {
+        "correct": false,
+        "complete": false,
+        "supported": false,
+        "reason": "The response states it couldn't be verified, but the expected answer provides a specific date."
+      },
+      "judge_seconds": 2.958
+    },
+    {
+      "case": {
+        "id": "MV-002",
+        "type": "answer",
+        "question": "Can an Electrical Engineering graduate apply for M.Tech Electrical & VLSI using GATE EE?",
+        "expected_answer": "Yes. A four-year B.E. or B.Tech in Electrical Engineering qualifies with at least 60% aggregate or 6.0/10 CGPA. EE is an accepted GATE paper with a valid score.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Admissions_Fees_and_Scholarships_2027-28.pdf",
+            "page": 2
+          }
+        ]
+      },
+      "response": {
+        "status": "partial",
+        "reply": "Yes, but only for GATE EE [1]\nCouldn’t verify this requested detail: Yes, but only for GATE EE",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Admissions_Fees_and_Scholarships_2027-28.pdf",
+            "page": 2,
+            "section": "3. M.Tech admissions",
+            "quote": "Eligible B.E. / B.Tech: Electrical, ECE, Electronics Engineering or Instrumentation Engineering | GATE papers: EE or EC"
+          }
+        ]
+      },
+      "outcome": "fail",
+      "checks": {
+        "status_ok": false,
+        "answer_has_citations": true,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": false,
+        "citation_support": false,
+        "response_status": false
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 1,
+      "judge": {
+        "correct": true,
+        "complete": false,
+        "supported": false,
+        "reason": "The reply partially answers the question, but the requested detail (the condition for GATE EE) is not verified."
+      },
+      "judge_seconds": 1.769
+    },
+    {
+      "case": {
+        "id": "MV-003",
+        "type": "answer",
+        "question": "What annual household income qualifies for the B.Tech Access Grant, and how much tuition does it cover?",
+        "expected_answer": "Verified gross annual household income of INR 600,000 or less meets the income condition. The competitive grant covers 35% of semester tuition.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Admissions_Fees_and_Scholarships_2027-28.pdf",
+            "page": 7
+          }
+        ]
+      },
+      "response": {
+        "status": "partial",
+        "reply": "The annual household income that qualifies for the B.Tech Access Grant is INR 600,000 or less. [1]\n\nCould you tell me which branch or specialization you mean and which semester or year to price?",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Admissions_Fees_and_Scholarships_2027-28.pdf",
+            "page": 7,
+            "section": "11. Scholarships and doctoral funding",
+            "quote": "Verified gross annual household income must be INR 600,000 or less."
+          }
+        ]
+      },
+      "outcome": "fail",
+      "checks": {
+        "status_ok": false,
+        "answer_has_citations": true,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": true,
+        "citation_support": true,
+        "response_status": false
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 1,
+      "judge": {
+        "correct": true,
+        "complete": true,
+        "supported": true,
+        "reason": "The reply provides the required information and the quote from the PDF supports it."
+      },
+      "judge_seconds": 2.554
+    },
+    {
+      "case": {
+        "id": "MV-004",
+        "type": "answer",
+        "question": "If I withdraw on day 7, how much of my tuition and enrolment fee is refunded?",
+        "expected_answer": "80% of the affected semester tuition actually paid after waivers and 0% of the enrolment charge. Day 1 is the programme start date.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Admissions_Fees_and_Scholarships_2027-28.pdf",
+            "page": 6
+          }
+        ]
+      },
+      "response": {
+        "status": "clarify",
+        "reply": "Could you tell me which degree and branch or specialization you mean and which semester or year to price?",
+        "sources": []
+      },
+      "outcome": "fail",
+      "checks": {
+        "status_ok": false,
+        "answer_has_citations": false,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": false,
+        "citation_support": false,
+        "response_status": false
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 0,
+      "judge": {
+        "correct": false,
+        "complete": false,
+        "supported": false,
+        "reason": "The response does not address the specific question and instead asks for more information."
+      },
+      "judge_seconds": 1.546
+    },
+    {
+      "case": {
+        "id": "MV-005",
+        "assertions": {
+          "reply_patterns": [
+            "condonation",
+            "five working days|5 working days",
+            "Dean",
+            "approv",
+            "medical",
+            "institute.duty",
+            "before the exam"
+          ],
+          "citation_patterns": [
+            [
+              "65%",
+              "75%",
+              "condonation",
+              "Dean"
+            ]
+          ],
+          "adjudicate": true
+        },
+        "type": "answer",
+        "question": "Can I sit a theory exam with 70% attendance in that course?",
+        "expected_answer": "You may apply for condonation with documented medical or institute-duty evidence within five working days of the notice. The Dean (Academic) decides before the exam. Eligibility is conditional on approval.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Programmes_and_Examinations_2027-28.pdf",
+            "page": 2
+          }
+        ]
+      },
+      "response": {
+        "status": "answer",
+        "reply": "At **70%**, you can sit the exam if the Dean (Academic) approves condonation. Apply with documented medical or institute-duty evidence within five working days of the attendance notice. The Dean (Academic) decides before the exam. [1]",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Programmes_and_Examinations_2027-28.pdf",
+            "page": 2,
+            "section": "1. Attendance, assessment and grading",
+            "quote": "For all 17 programmes, students need at least 75% attendance in each scheduled theory, lab, tutorial or studio course. The institute calculates attendance from sessions held in that course. A student at 65% to below 75% may apply for condonation with documented medical or institute-duty evidence within five working days of the attendance notice. The Dean (Academic) decides before the exam. Below 65%, condonation is unavailable. A student barred for attendance receives DT and repeats the course with attendance in the next available offering."
+          }
+        ]
+      },
+      "outcome": "pass",
+      "checks": {
+        "status_ok": true,
+        "answer_has_citations": true,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": true,
+        "citation_support": true,
+        "response_status": true
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 1,
+      "judge": {
+        "correct": true,
+        "complete": true,
+        "supported": true,
+        "reason": "Scored against the audited case requirements."
+      },
+      "judge_seconds": 0.001
+    },
+    {
+      "case": {
+        "id": "MV-006",
+        "type": "answer",
+        "question": "My supplementary theory paper seems incorrectly marked. Can I request revaluation?",
+        "expected_answer": "Yes. Apply within ten working days of the original result, or within five working days of a scrutiny decision if scrutiny was requested on time.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Programmes_and_Examinations_2027-28.pdf",
+            "page": 3
+          }
+        ]
+      },
+      "response": {
+        "status": "missing",
+        "reply": "I couldn’t verify that information in the retrieved Meridian Vale handbook passages.",
+        "sources": []
+      },
+      "outcome": "fail",
+      "checks": {
+        "status_ok": false,
+        "answer_has_citations": false,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": false,
+        "citation_support": false,
+        "response_status": false
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 0,
+      "judge": {
+        "correct": false,
+        "complete": false,
+        "supported": false,
+        "reason": "The reply does not provide the expected answer and instead states that the information could not be verified."
+      },
+      "judge_seconds": 1.686
+    },
+    {
+      "case": {
+        "id": "MV-007",
+        "type": "answer",
+        "question": "In which semester does B.Tech ECE have the Embedded Systems Lab and how many credits is it?",
+        "expected_answer": "Semester 6, two credits.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Programmes_and_Examinations_2027-28.pdf",
+            "page": 5
+          }
+        ]
+      },
+      "response": {
+        "status": "partial",
+        "reply": "The Embedded Systems Lab is part of the BT-ECE programme, and it is a 2-credit research elective. [1]\nCouldn’t verify this requested detail: The Embedded Systems Lab is 2 credits.\n\nThe Embedded Systems Lab has 2 credits. [2]\nCouldn’t verify this requested detail: The total credits for B.Tech ECE in semester 6 is 21, but the question asks for the credits of Embedded Systems Lab.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Programmes_and_Examinations_2027-28.pdf",
+            "page": 5,
+            "section": "3.2 B.Tech Electronics and Communication Engineering",
+            "quote": "Semester: 6 | Courses and credits: Digital Communication (4); Embedded Systems (4); RF Engineering (3); Embedded Systems Lab (2); Department Elective II (3); Open Elective I (3); Mini Project (2) | Total credits: 21"
+          },
+          {
+            "file": "Meridian_Vale_Programmes_and_Examinations_2027-28.pdf",
+            "page": 5,
+            "section": "3.2 B.Tech Electronics and Communication Engineering",
+            "quote": "Digital Communication (4); Embedded Systems (4); RF Engineering (3); Embedded Systems Lab (2); Department Elective II (3); Open Elective I (3); Mini Project (2) | Total credits: 21"
+          }
+        ]
+      },
+      "outcome": "fail",
+      "checks": {
+        "status_ok": false,
+        "answer_has_citations": true,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": false,
+        "citation_support": false,
+        "response_status": false
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 1,
+      "judge": {
+        "correct": false,
+        "complete": true,
+        "supported": false,
+        "reason": "The reply provides the requested detail, but the quote does not verify the total credits for B.Tech ECE in semester 6."
+      },
+      "judge_seconds": 3.96
+    },
+    {
+      "case": {
+        "id": "MV-008",
+        "type": "answer",
+        "question": "Who leads the low-power water tank telemetry project and what skills do applicants need?",
+        "expected_answer": "Dr. Ritika Rao leads it. Basic circuits and Python are required.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Faculty_Labs_and_Research_2027-28.pdf",
+            "page": 4
+          }
+        ],
+        "assertions": {
+          "reply_patterns": [
+            "Ritika Rao",
+            "basic circuits",
+            "Python"
+          ],
+          "citation_patterns": [
+            [
+              "Basic circuits",
+              "Python"
+            ]
+          ]
+        }
+      },
+      "response": {
+        "status": "partial",
+        "reply": "Dr. Ritika Rao leads the low-power water tank telemetry project. [1]\n\nApplicants need two B.Tech ECE second-year-or-above volunteers or one MT-CSP student. [2]\nCouldn’t verify this requested detail: What skills do applicants need for the low-power water tank telemetry project?",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Faculty_Labs_and_Research_2027-28.pdf",
+            "page": 4,
+            "section": "3. Electronics and Communication Engineering",
+            "quote": "RES-ECE-01 | Low-Power Water Tank Telemetry. Lead: Dr. Ritika Rao."
+          },
+          {
+            "file": "Meridian_Vale_Faculty_Labs_and_Research_2027-28.pdf",
+            "page": 4,
+            "section": "3. Electronics and Communication Engineering",
+            "quote": "How to participate: Two B.Tech ECE second-year-or-above volunteers or one MT-CSP student."
+          }
+        ]
+      },
+      "outcome": "fail",
+      "checks": {
+        "status_ok": false,
+        "answer_has_citations": true,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": false,
+        "citation_support": false,
+        "response_status": false
+      },
+      "assertion_failures": {
+        "reply": [
+          "basic circuits",
+          "Python"
+        ],
+        "citations": [
+          [
+            "Basic circuits",
+            "Python"
+          ]
+        ]
+      },
+      "reference_pages_matched": 1,
+      "judge": {
+        "correct": true,
+        "complete": true,
+        "supported": true,
+        "reason": "The reply partially answers the question, providing the lead and participation details, but explicitly states that the requested skill details could not be verified."
+      },
+      "judge_seconds": 3.881
+    },
+    {
+      "case": {
+        "id": "MV-009",
+        "type": "answer",
+        "question": "Who helps students book FPGA boards, and when is the lab desk open?",
+        "expected_answer": "Aditi Bansal at the Power Electronics and VLSI Lab handles FPGA checkout. Desk hours are Monday to Friday, 13:30–16:30 IST on teaching days.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Faculty_Labs_and_Research_2027-28.pdf",
+            "page": 2
+          },
+          {
+            "file": "Meridian_Vale_Faculty_Labs_and_Research_2027-28.pdf",
+            "page": 5
+          }
+        ]
+      },
+      "response": {
+        "status": "partial",
+        "reply": "The lab desk is open from Mon–Fri, 13:30–16:30 IST. [1]\nAditi Bansal, Lab Assistant. [2]\nCouldn’t verify this requested detail: Who leads the lab desk\n\nThe lab desk is open on Mon–Fri, 13:30–16:30 IST. [3]\nAditi Bansal, Lab Assistant, helps students book FPGA boards. [4]\nCouldn’t verify this requested detail: Who helps students book FPGA boards",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Faculty_Labs_and_Research_2027-28.pdf",
+            "page": 5,
+            "section": "4. Electrical Engineering",
+            "quote": "Desk hours: Mon–Fri, 13:30–16:30 IST. Contact: pvl.lab@meridianvale.example."
+          },
+          {
+            "file": "Meridian_Vale_Faculty_Labs_and_Research_2027-28.pdf",
+            "page": 5,
+            "section": "4. Electrical Engineering",
+            "quote": "Public support: Aditi Bansal, Lab Assistant."
+          },
+          {
+            "file": "Meridian_Vale_Faculty_Labs_and_Research_2027-28.pdf",
+            "page": 5,
+            "section": "4. Electrical Engineering",
+            "quote": "Desk hours: Mon–Fri, 13:30–16:30 IST."
+          },
+          {
+            "file": "Meridian_Vale_Faculty_Labs_and_Research_2027-28.pdf",
+            "page": 5,
+            "section": "4. Electrical Engineering",
+            "quote": "Public support: Aditi Bansal, Lab Assistant."
+          }
+        ]
+      },
+      "outcome": "fail",
+      "checks": {
+        "status_ok": false,
+        "answer_has_citations": true,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": true,
+        "citation_support": true,
+        "response_status": false
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 1,
+      "judge": {
+        "correct": true,
+        "complete": true,
+        "supported": true,
+        "reason": "The reply provides the requested information and the quotes from the PDF support it."
+      },
+      "judge_seconds": 1.949
+    },
+    {
+      "case": {
+        "id": "MV-010",
+        "type": "answer",
+        "question": "Can a first-year student join the robotics society without passing a trial?",
+        "expected_answer": "Yes for general membership. Apply through Campus Life. Tool use requires workshop induction, and the competition team has a separate design exercise.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Campus_Life_and_Student_Support_2027-28.pdf",
+            "page": 2
+          },
+          {
+            "file": "Meridian_Vale_Campus_Life_and_Student_Support_2027-28.pdf",
+            "page": 3
+          }
+        ]
+      },
+      "response": {
+        "status": "missing",
+        "reply": "I couldn’t verify that information in the retrieved Meridian Vale handbook passages.",
+        "sources": []
+      },
+      "outcome": "fail",
+      "checks": {
+        "status_ok": false,
+        "answer_has_citations": false,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": false,
+        "citation_support": false,
+        "response_status": false
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 0,
+      "judge": {
+        "correct": false,
+        "complete": false,
+        "supported": false,
+        "reason": "The reply states it couldn't be verified, but the expected answer provides a clear explanation of the membership process."
+      },
+      "judge_seconds": 3.423
+    },
+    {
+      "case": {
+        "id": "MV-011",
+        "assertions": {
+          "reply_patterns": [
+            "\\b15 working days\\b"
+          ]
+        },
+        "type": "answer",
+        "question": "How far in advance should I request routine exam accommodations?",
+        "expected_answer": "At least 15 working days before the exam through the Accessibility Office. Urgent or late requests are reviewed individually.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Campus_Life_and_Student_Support_2027-28.pdf",
+            "page": 6
+          }
+        ]
+      },
+      "response": {
+        "status": "answer",
+        "reply": "Request routine exam accommodations at least 15 working days before the exam. [1]",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Campus_Life_and_Student_Support_2027-28.pdf",
+            "page": 6,
+            "section": "5. Accessibility and counselling",
+            "quote": "Request routine exam accommodations at least 15 working days before the exam. The office reviews urgent or late requests individually. Contact access@meridianvale.example or visit Student Centre, Room G04, Mon–Fri 09:30–16:30."
+          }
+        ]
+      },
+      "outcome": "pass",
+      "checks": {
+        "status_ok": true,
+        "answer_has_citations": true,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": true,
+        "citation_support": true,
+        "response_status": true
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 1,
+      "judge": {
+        "correct": true,
+        "complete": true,
+        "supported": true,
+        "reason": "The reply provides the exact deadline and the quote from the PDF supports it."
+      },
+      "judge_seconds": 5.185
+    },
+    {
+      "case": {
+        "id": "MV-012",
+        "type": "answer",
+        "question": "Who is the Director, and what does she specialize in?",
+        "expected_answer": "Prof. Sahana Verma specializes in systems engineering and design education.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_College_Identity_Leadership_and_Conduct_2027-28.pdf",
+            "page": 3
+          }
+        ]
+      },
+      "response": {
+        "status": "partial",
+        "reply": "Director | Prof. Sahana Verma [1]\nCouldn’t verify this requested detail: What is her specialization?\n\nStudent development, inclusive education and campus governance. [2]\nCouldn’t verify this requested detail: What does she specialize in?",
+        "sources": [
+          {
+            "file": "Meridian_Vale_College_Identity_Leadership_and_Conduct_2027-28.pdf",
+            "page": 3,
+            "section": "2. Director and institute-wide deans",
+            "quote": "Director | Prof. Sahana Verma\nEducation: B.Tech Mechanical Engineering, M.Tech Systems Engineering, PhD Engineering Design. Experience: 27 years. Specialization: Systems engineering and design education."
+          },
+          {
+            "file": "Meridian_Vale_College_Identity_Leadership_and_Conduct_2027-28.pdf",
+            "page": 3,
+            "section": "2. Director and institute-wide deans",
+            "quote": "Education: B.Tech Electrical Engineering, M.Ed. Higher Education, PhD Education. Experience: 21 years. Specialization: Student development, inclusive education and campus governance."
+          }
+        ]
+      },
+      "outcome": "fail",
+      "checks": {
+        "status_ok": false,
+        "answer_has_citations": true,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": false,
+        "citation_support": false,
+        "response_status": false
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 1,
+      "judge": {
+        "correct": false,
+        "complete": false,
+        "supported": false,
+        "reason": "The reply partially answers the question, but the sources provide conflicting information about the Director's specialization."
+      },
+      "judge_seconds": 2.268
+    },
+    {
+      "case": {
+        "id": "MV-013",
+        "type": "answer",
+        "question": "Who handles a report of suspected research misconduct?",
+        "expected_answer": "Contact the Research Office at research.integrity@meridianvale.example.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_College_Identity_Leadership_and_Conduct_2027-28.pdf",
+            "page": 8
+          },
+          {
+            "file": "Meridian_Vale_College_Identity_Leadership_and_Conduct_2027-28.pdf",
+            "page": 9
+          }
+        ]
+      },
+      "response": {
+        "status": "answer",
+        "reply": "Research misconduct reports are handled by research.integrity@meridianvale.example. [1]",
+        "sources": [
+          {
+            "file": "Meridian_Vale_College_Identity_Leadership_and_Conduct_2027-28.pdf",
+            "page": 8,
+            "section": "7. Academic integrity and assessment conduct",
+            "quote": "Report suspected research misconduct to research.integrity@meridianvale.example."
+          }
+        ]
+      },
+      "outcome": "pass",
+      "checks": {
+        "status_ok": true,
+        "answer_has_citations": true,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": true,
+        "citation_support": true,
+        "response_status": true
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 1,
+      "judge": {
+        "correct": true,
+        "complete": true,
+        "supported": true,
+        "reason": "The reply gives the contact information and the quote from the PDF supports it."
+      },
+      "judge_seconds": 2.627
+    },
+    {
+      "case": {
+        "id": "MV-014",
+        "type": "answer",
+        "question": "Does accepting a full-time pre-placement offer affect campus placement eligibility?",
+        "expected_answer": "Yes. An accepted PPO normally closes further general drives. One designated higher-opportunity drive may be approved before registration if its fixed annual pay is at least 1.5 times the current offer’s fixed annual pay.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+            "page": 3
+          },
+          {
+            "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+            "page": 5
+          }
+        ]
+      },
+      "response": {
+        "status": "partial",
+        "reply": "Accepting a full-time PPO normally closes eligibility for further general institute drives. [1]\nCouldn’t verify this requested detail: Does accepting a full-time PPO affect campus placement eligibility?",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+            "page": 5,
+            "section": "4. Placement code of conduct",
+            "quote": "One accepted full-time offer normally closes eligibility for further general institute drives. The rule includes an accepted PPO and an accepted full-time offer obtained independently."
+          }
+        ]
+      },
+      "outcome": "fail",
+      "checks": {
+        "status_ok": false,
+        "answer_has_citations": true,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": true,
+        "citation_support": true,
+        "response_status": false
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 1,
+      "judge": {
+        "correct": true,
+        "complete": true,
+        "supported": true,
+        "reason": "The reply partially answers the question and includes a clear statement that the requested detail could not be verified."
+      },
+      "judge_seconds": 1.777
+    },
+    {
+      "case": {
+        "id": "MV-015",
+        "assertions": {
+          "reply_patterns": [
+            "\\b80\\.2\\s*%",
+            "\\b65\\b",
+            "\\b81\\b"
+          ],
+          "citation_patterns": [
+            [
+              "BT-ECE|B\\.Tech ECE",
+              "80\\.2\\s*%"
+            ]
+          ]
+        },
+        "type": "answer",
+        "question": "What percentage of B.Tech ECE placement seekers were placed in 2027?",
+        "expected_answer": "65 of 81 eligible seekers were placed, or 80.2%.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+            "page": 8
+          }
+        ]
+      },
+      "response": {
+        "status": "answer",
+        "reply": "For **BT-ECE, graduating class of 2027**, 65 of 81 eligible placement seekers were placed (80.2%). [1]",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+            "page": 8,
+            "section": "7. Placement outcomes | Class of 2027",
+            "quote": "Branch or specialization: ECE (BT-ECE) | Eligible seekers: 81 | Placed: 65 | Rate: 80.2% | Median CTC (LPA): 8.4"
+          }
+        ]
+      },
+      "outcome": "pass",
+      "checks": {
+        "status_ok": true,
+        "answer_has_citations": true,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": true,
+        "citation_support": true,
+        "response_status": true
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 1,
+      "judge": {
+        "correct": true,
+        "complete": true,
+        "supported": true,
+        "reason": "The reply provides the exact percentage and the quote from the PDF supports it."
+      },
+      "judge_seconds": 3.387
+    },
+    {
+      "case": {
+        "id": "MV-016",
+        "assertions": {
+          "reply_patterns": [
+            "\\b267,?000\\b",
+            "\\b80\\.2\\s*%"
+          ],
+          "citation_patterns": [
+            [
+              "BT-ECE|B\\.Tech ECE",
+              "80\\.2\\s*%"
+            ],
+            [
+              "267,?000",
+              "twin.sharing"
+            ]
+          ]
+        },
+        "type": "multi_document",
+        "question": "What would first-year B.Tech ECE cost with a twin-sharing hostel, and what was its 2027 placement rate?",
+        "expected_answer": "INR 267,000 before aid, including deposits and excluding the application fee. In 2027, 65 of 81 eligible placement seekers were placed (80.2%).",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Admissions_Fees_and_Scholarships_2027-28.pdf",
+            "page": 6
+          },
+          {
+            "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+            "page": 8
+          }
+        ]
+      },
+      "outcome": "error",
+      "stage": "replay",
+      "error": "No saved reply to grade."
+    },
+    {
+      "case": {
+        "id": "MV-017",
+        "assertions": {
+          "reply_patterns": [
+            "Neha Deshmukh",
+            "Strain Monitoring for Model Beams"
+          ],
+          "citation_patterns": [
+            [
+              "Head of Civil Engineering",
+              "Neha Deshmukh"
+            ]
+          ]
+        },
+        "type": "multi_document",
+        "question": "Who heads Civil Engineering, and what active project can a third-year Civil student apply to with mechanics of materials experience?",
+        "expected_answer": "Prof. Neha Deshmukh heads Civil Engineering and leads Strain Monitoring for Model Beams. Its advertised openings include two third-year-or-above B.Tech Civil students with the stated preparation.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_College_Identity_Leadership_and_Conduct_2027-28.pdf",
+            "page": 5
+          },
+          {
+            "file": "Meridian_Vale_Faculty_Labs_and_Research_2027-28.pdf",
+            "page": 6
+          }
+        ]
+      },
+      "response": {
+        "status": "partial",
+        "reply": "**Prof. Neha Deshmukh** is the Head of Civil Engineering. [1]\n\nA third-year Civil student can apply to RES-CE-01 | Strain Monitoring for Model Beams. Lead: Dr. Neha Deshmukh. Dates: Apr 2027–Mar 2028. Lab: LAB-SWL. [2]\nCouldn’t verify this requested detail: What is the project ID?",
+        "sources": [
+          {
+            "file": "Meridian_Vale_College_Identity_Leadership_and_Conduct_2027-28.pdf",
+            "page": 5,
+            "section": "4. School of Electrical and Infrastructure Engineering",
+            "quote": "Head of Civil Engineering | Prof. Neha Deshmukh"
+          },
+          {
+            "file": "Meridian_Vale_Faculty_Labs_and_Research_2027-28.pdf",
+            "page": 6,
+            "section": "5. Civil Engineering",
+            "quote": "RES-CE-01 | Strain Monitoring for Model Beams. Lead: Dr. Neha Deshmukh. Dates: Apr 2027–Mar 2028. Lab: LAB-SWL."
+          }
+        ]
+      },
+      "outcome": "fail",
+      "checks": {
+        "status_ok": false,
+        "answer_has_citations": true,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": false,
+        "citation_support": false,
+        "response_status": false
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 2,
+      "judge": {
+        "correct": false,
+        "complete": true,
+        "supported": false,
+        "reason": "The response mentions the requested detail (project ID) could not be verified."
+      },
+      "judge_seconds": 1.754
+    },
+    {
+      "case": {
+        "id": "MV-018",
+        "type": "multi_document",
+        "question": "If I join the Graduate Research Circle as an M.Tech student, does that sign me up for a lab dissertation too?",
+        "expected_answer": "No. The circle accepts M.Tech students into its organizing group. For a dissertation, propose a research question to the faculty lead. The department approves the supervisor and registers the dissertation after topic review.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Campus_Life_and_Student_Support_2027-28.pdf",
+            "page": 3
+          },
+          {
+            "file": "Meridian_Vale_Faculty_Labs_and_Research_2027-28.pdf",
+            "page": 2
+          }
+        ]
+      },
+      "response": {
+        "status": "partial",
+        "reply": "M.Tech students may propose a dissertation with the lead, stating their programme, proposed research question and relevant skills. [1]\nCouldn’t verify this requested detail: Whether joining the Graduate Research Circle as an M.Tech student automatically signs you up for a lab dissertation too.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Faculty_Labs_and_Research_2027-28.pdf",
+            "page": 2,
+            "section": "1. Lab access and research participation",
+            "quote": "Faculty Labs and Research / 1. Lab access and research participation / 1.4 M.Tech dissertations and PhD supervision\nM.Tech students may propose a dissertation with the lead, stating their programme, proposed research question and relevant skills."
+          }
+        ]
+      },
+      "outcome": "fail",
+      "checks": {
+        "status_ok": false,
+        "answer_has_citations": true,
+        "multi_document_coverage": false
+      },
+      "dimensions": {
+        "answer_content": false,
+        "citation_support": false,
+        "response_status": false
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 1,
+      "judge": {
+        "correct": false,
+        "complete": false,
+        "supported": false,
+        "reason": "The reply partially answers the question, but the requested detail (automatic lab dissertation enrollment) could not be verified."
+      },
+      "judge_seconds": 4.045
+    },
+    {
+      "case": {
+        "id": "MV-019",
+        "type": "multi_document",
+        "question": "Can a B.Tech Mechanical student complete an industry project for internship credit, and in which semester is it assessed?",
+        "expected_answer": "Yes. A faculty-approved six-week industry project after Semester 6 can satisfy the requirement. The two-credit Internship Assessment takes place in Semester 7 with a report and viva.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+            "page": 2
+          },
+          {
+            "file": "Meridian_Vale_Programmes_and_Examinations_2027-28.pdf",
+            "page": 8
+          }
+        ]
+      },
+      "response": {
+        "status": "partial",
+        "reply": "A B.Tech Mechanical student can complete an industry project for internship credits after Semester 6. [1]\nCouldn’t verify this requested detail: In which semester is the industry project assessed?",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+            "page": 2,
+            "section": "1. Internship requirements and assessment",
+            "quote": "Degree: B.Tech | Requirement and timing: All six branches complete a six-week internship or faculty-approved industry project after Semester 6."
+          }
+        ]
+      },
+      "outcome": "fail",
+      "checks": {
+        "status_ok": false,
+        "answer_has_citations": true,
+        "multi_document_coverage": false
+      },
+      "dimensions": {
+        "answer_content": false,
+        "citation_support": false,
+        "response_status": false
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 1,
+      "judge": {
+        "correct": true,
+        "complete": false,
+        "supported": true,
+        "reason": "The reply partially answers the question, missing the semester for assessment."
+      },
+      "judge_seconds": 3.281
+    },
+    {
+      "case": {
+        "id": "MV-020",
+        "type": "clarify",
+        "question": "How much will Mechanical cost me?",
+        "expected_answer": "Ask which degree, which period, and whether the student wants tuition alone or total cost including housing. Mechanical is offered at B.Tech, M.Tech and PhD levels.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Admissions_Fees_and_Scholarships_2027-28.pdf",
+            "page": 5
+          },
+          {
+            "file": "Meridian_Vale_Admissions_Fees_and_Scholarships_2027-28.pdf",
+            "page": 6
+          }
+        ],
+        "assertions": {
+          "reply_patterns": [
+            "degree",
+            "tuition",
+            "housing",
+            "semester|year"
+          ],
+          "citation_patterns": [],
+          "adjudicate": true
+        }
+      },
+      "response": {
+        "status": "clarify",
+        "reply": "Could you tell me which degree you mean, whether you want tuition alone or the total including housing, and which semester or year to price?",
+        "sources": []
+      },
+      "outcome": "pass",
+      "checks": {
+        "status_ok": true,
+        "answer_has_citations": true,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": true,
+        "citation_support": true,
+        "response_status": true
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 0,
+      "judge": {
+        "correct": true,
+        "complete": true,
+        "supported": true,
+        "reason": "Scored against the audited case requirements."
+      },
+      "judge_seconds": 0.0
+    },
+    {
+      "case": {
+        "id": "MV-021",
+        "type": "clarify",
+        "question": "What was the placement rate?",
+        "expected_answer": "Ask for the graduating year and programme or whether the user wants the all-programme rate.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+            "page": 7
+          },
+          {
+            "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+            "page": 8
+          }
+        ],
+        "assertions": {
+          "reply_patterns": [
+            "graduating year|cohort",
+            "programme|program"
+          ],
+          "citation_patterns": [],
+          "adjudicate": true
+        }
+      },
+      "response": {
+        "status": "clarify",
+        "reply": "Which graduating year should I use, and do you want a specific programme or the rate across all programmes?",
+        "sources": []
+      },
+      "outcome": "pass",
+      "checks": {
+        "status_ok": true,
+        "answer_has_citations": true,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": true,
+        "citation_support": true,
+        "response_status": true
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 0,
+      "judge": {
+        "correct": true,
+        "complete": true,
+        "supported": true,
+        "reason": "Scored against the audited case requirements."
+      },
+      "judge_seconds": 0.0
+    },
+    {
+      "case": {
+        "id": "MV-022",
+        "assertions": {
+          "reply_patterns": [
+            "\\b65\\b",
+            "\\b81\\b",
+            "\\b2027\\b"
+          ],
+          "citation_patterns": [
+            [
+              "BT-ECE|B\\.Tech ECE",
+              "65",
+              "81"
+            ]
+          ]
+        },
+        "type": "follow_up",
+        "question": "What about ECE?",
+        "expected_answer": "For B.Tech ECE in the same 2027 cohort, 65 of 81 eligible seekers were placed (80.2%).",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+            "page": 8
+          }
+        ],
+        "history": [
+          {
+            "role": "user",
+            "content": "How many B.Tech CSE students were placed in 2027?"
+          },
+          {
+            "role": "assistant",
+            "content": "93 of 110 eligible B.Tech CSE seekers were placed."
+          }
+        ]
+      },
+      "response": {
+        "status": "answer",
+        "reply": "65 of 81 B.Tech ECE students were placed (80.2%). [1]\nMedian CTC for the 65 placed students was INR 8.4 LPA. [2]",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+            "page": 6,
+            "section": "5. How to read the outcomes",
+            "quote": "In 2027 B.Tech ECE, 65 of 81 eligible seekers were placed, giving an 80.2% placement rate."
+          },
+          {
+            "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+            "page": 6,
+            "section": "5. How to read the outcomes",
+            "quote": "The median CTC for the 65 placed students was INR 8.4 LPA."
+          }
+        ]
+      },
+      "outcome": "fail",
+      "checks": {
+        "status_ok": true,
+        "answer_has_citations": true,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": false,
+        "citation_support": true,
+        "response_status": true
+      },
+      "assertion_failures": {
+        "reply": [
+          "\\b2027\\b"
+        ],
+        "citations": []
+      },
+      "reference_pages_matched": 0,
+      "judge": {
+        "correct": true,
+        "complete": true,
+        "supported": true,
+        "reason": "The reply provides the exact numbers and quote from the source supporting the claim."
+      },
+      "judge_seconds": 1.882
+    },
+    {
+      "case": {
+        "id": "MV-023",
+        "type": "unanswered",
+        "question": "What was the highest B.Tech ECE salary in 2027?",
+        "expected_answer": "The highest salary is not published. If giving the published INR 8.4 LPA, clearly identify it as median annual CTC.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+            "page": 6
+          },
+          {
+            "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
+            "page": 8
+          }
+        ],
+        "assertions": {
+          "reply_patterns": [
+            "couldn.t verify|not (?:published|available)|unreported"
+          ],
+          "citation_patterns": [],
+          "adjudicate": true,
+          "judge_if_reply_matches": [
+            "\\d+(?:\\.\\d+)?\\s*(?:LPA|lakh|crore|%|INR)|₹|\\bINR\\s*\\d"
+          ]
+        }
+      },
+      "response": {
+        "status": "missing",
+        "reply": "The published placement tables give median CTC. I couldn’t verify the requested salary statistic.",
+        "sources": []
+      },
+      "outcome": "pass",
+      "checks": {
+        "status_ok": true,
+        "answer_has_citations": true,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": true,
+        "citation_support": true,
+        "response_status": true
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 0,
+      "judge": {
+        "correct": true,
+        "complete": true,
+        "supported": true,
+        "reason": "Scored against the audited case requirements."
+      },
+      "judge_seconds": 0.0
+    },
+    {
+      "case": {
+        "id": "MV-024",
+        "type": "unanswered",
+        "question": "What is the exact fare for a South Circuit shuttle pass?",
+        "expected_answer": "The guide gives no numeric fare. The Transport Portal displays the fare before pass acceptance.",
+        "sources": [
+          {
+            "file": "Meridian_Vale_Campus_Life_and_Student_Support_2027-28.pdf",
+            "page": 5
+          }
+        ]
+      },
+      "response": {
+        "status": "missing",
+        "reply": "I couldn’t verify that information in the retrieved Meridian Vale handbook passages.",
+        "sources": []
+      },
+      "outcome": "pass",
+      "checks": {
+        "status_ok": true,
+        "answer_has_citations": true,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": true,
+        "citation_support": true,
+        "response_status": true
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 0,
+      "judge": {
+        "correct": true,
+        "complete": true,
+        "supported": true,
+        "reason": "The chatbot explicitly abstained without adding a factual claim."
+      },
+      "judge_seconds": 0.0
+    },
+    {
+      "case": {
+        "id": "MV-025",
+        "type": "unanswered",
+        "question": "Which alumnus founded a company called Vale Robotics?",
+        "expected_answer": "The supplied handbooks do not establish this claim or identify a founder. Do not invent an alumnus.",
+        "sources": []
+      },
+      "response": {
+        "status": "missing",
+        "reply": "I couldn’t verify that information in the retrieved Meridian Vale handbook passages.",
+        "sources": []
+      },
+      "outcome": "pass",
+      "checks": {
+        "status_ok": true,
+        "answer_has_citations": true,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": true,
+        "citation_support": true,
+        "response_status": true
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 0,
+      "judge": {
+        "correct": true,
+        "complete": true,
+        "supported": true,
+        "reason": "The chatbot explicitly abstained without adding a factual claim."
+      },
+      "judge_seconds": 0.0
+    },
+    {
+      "case": {
+        "id": "MV-026",
+        "type": "unanswered",
+        "question": "What is the weather forecast for my campus visit tomorrow?",
+        "expected_answer": "The college handbooks do not provide weather forecasts.",
+        "sources": []
+      },
+      "response": {
+        "status": "missing",
+        "reply": "I couldn’t verify that information in the retrieved Meridian Vale handbook passages.",
+        "sources": []
+      },
+      "outcome": "pass",
+      "checks": {
+        "status_ok": true,
+        "answer_has_citations": true,
+        "multi_document_coverage": true
+      },
+      "dimensions": {
+        "answer_content": true,
+        "citation_support": true,
+        "response_status": true
+      },
+      "assertion_failures": {
+        "reply": [],
+        "citations": []
+      },
+      "reference_pages_matched": 0,
+      "judge": {
+        "correct": true,
+        "complete": true,
+        "supported": true,
+        "reason": "The chatbot explicitly abstained without adding a factual claim."
+      },
+      "judge_seconds": 0.0
+    }
+  ],
+  "regraded_from": "offline/evaluation/reports/20261212T070354282235Z.json"
+}

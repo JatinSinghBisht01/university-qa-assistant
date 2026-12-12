@@ -12,7 +12,7 @@ import struct
 import subprocess
 import tempfile
 
-from app.config import EMBEDDING_HELPER, INDEX as RUNTIME_INDEX
+from meridian_qa.config import EMBEDDING_HELPER, INDEX as RUNTIME_INDEX
 
 OFFLINE = Path(__file__).resolve().parents[1]
 INDEX = OFFLINE / "index" / "handbooks.sqlite3"
