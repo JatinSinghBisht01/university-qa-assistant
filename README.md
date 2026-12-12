@@ -1,24 +1,85 @@
-# university-qa-assistant
+# Meridian Vale University QA Assistant
 
-An extensible AI-powered question-answering assistant for university knowledge bases. It helps students and parents find information about admissions, academic programmes, campus life, and student support.
+## Overview
 
-## Project overview
+Meridian Vale QA helps prospective students and parents explore admissions,
+fees, scholarships, programmes, campus services, research, and placements.
+The Streamlit app answers from the [Meridian Vale handbooks](offline/data/)
+and cites the PDF, page, section, and supporting quote. The handbooks
+describe a fictional institution.
 
-This project demonstrates a local retrieval-augmented generation (RAG) workflow for university handbooks. It extracts text and tables from PDF documents, builds a hybrid SQLite index with keyword and semantic search, and uses a configurable chat provider to answer questions with supporting source passages.
+The backend combines exact handbook lookups with keyword and semantic search
+over SQLite. It can resolve follow-up questions, ask for missing details, and
+report gaps in the available evidence. The API saves each question and reply
+so it can be graded later.
 
-The system includes PDF extraction, hybrid retrieval, vocabulary normalization, structured answer generation, evaluation cases, and a web API.
+### UI evaluation summary
 
-## Example documents
+**34 of 36 scenarios passed (94.4%)** in the 13 December 2026 (IST) Chromium
+baseline, with zero browser execution errors. All 26 existing regression
+cases passed, and 8 of 10 natural-language relationship cases passed. The two
+failures involved selecting the wrong programme for a placements comparison
+and asking for clarification on a yearly tuition request.
 
-The PDF documents in this repository describe **Meridian Vale**, a hypothetical and fictional university. They were created using ChatGPT for demonstration purposes and do not represent any real institution or person.
+The score measures the chatbot and in-app grading together. Read the
+[full Word report](evals/reports/ui-evaluation.docx) or the
+[case findings](#ui-evaluation-findings) for the expected answers and
+observed replies.
 
-## Ask and evaluate
+## Quickstart
 
-Run the application from the project root:
+Run these commands from the repository root. You'll need uv, Python 3.12 or
+later, and macOS with Swift for the Apple Natural Language embedding helper.
+The checkout includes the published handbook index.
 
-```bash
-uv run --locked uvicorn meridian_qa.api.main:app
-```
+1. Install the locked Python dependencies.
+
+   ```bash
+   uv sync --locked
+   ```
+
+2. For the default local setup, start Ollama and download the chat model.
+
+   ```bash
+   ollama pull llama3.2
+   ```
+
+   See [Configuration](#configuration) to use a different answer or grading
+   provider.
+
+3. Start the API.
+
+   ```bash
+   uv run --locked uvicorn meridian_qa.api.main:app
+   ```
+
+4. Start Streamlit in a second terminal and open
+   [http://127.0.0.1:8501](http://127.0.0.1:8501).
+
+   ```bash
+   uv run --locked --with streamlit streamlit run ui/streamlit_app.py
+   ```
+
+## Usage
+
+### Streamlit chat
+
+Try “What are the B.Tech branches?” or “What percentage of B.Tech ECE
+placement seekers were placed in 2027?” Open the sources under a reply to
+inspect its evidence. Use **Evaluate this reply** to grade the saved exchange.
+
+The welcome screen uses the browser’s timezone for its greeting and offers
+sample questions. A standalone greeting returns a short guide to the
+assistant’s topics. The UI shows handbook editions and reporting cutoffs
+separately.
+
+### HTTP API
+
+| Endpoint | Purpose |
+| --- | --- |
+| `POST /ask` | Ask a question with optional conversation history. Returns an answer, sources, and an exchange ID. |
+| `POST /eval` | Grade a saved exchange by ID. Known questions use the matching reference case. For an ad hoc question, supply `expected_answer` and optionally `type`. |
+| `GET /coverage` | Report the handbook editions, latest explicitly dated guide snapshot, and placement reporting cutoff from the published index. |
 
 Send questions and optional conversation history to `POST /ask`. It saves the
 original question, history, reply and citations in `src/meridian_qa/index/qa_exchanges.sqlite3` and
@@ -31,24 +92,35 @@ curl -s http://127.0.0.1:8000/eval -H 'Content-Type: application/json' \
   -d '{"exchange_id":"REPLACE_WITH_RETURNED_ID"}'
 ```
 
-Evaluation grades the saved reply using the matching question and history from
-`evals/qa_cases.json`. For an ad hoc question, include `expected_answer`
-and optionally `type` in the evaluation request. The configured judge provider grades the reply. Set `LLM_JUDGE_MODEL` to choose the judge model.
+## Configuration
 
-For a batch run that generates fresh answers, use
-`uv run --locked -m evals.run`.
+Set `MERIDIAN_QA_API_URL` when Streamlit should use an API address other than
+`http://127.0.0.1:8000`. See the [environment template](config/.env.example)
+for available settings.
 
-To test a grading change against answers from an existing report, replay the
-saved replies with the current reference cases:
+### Chat providers
+
+Ollama is the default. Set `LLM_PROVIDER` and `LLM_MODEL` for answers.
+`LLM_BASE_URL` overrides the provider's default endpoint and `LLM_API_KEY`
+supplies a bearer token when needed. The `openai-compatible` adapter expects a
+Chat Completions base URL including its API prefix, such as `https://api.openai.com/v1`
+or `http://127.0.0.1:1234/v1`, and a model that supports structured JSON Schema responses.
+
+Set `LLM_JUDGE_PROVIDER`, `LLM_JUDGE_MODEL`, `LLM_JUDGE_BASE_URL`, and
+`LLM_JUDGE_API_KEY` when the judge uses separate settings. The judge inherits
+the answer settings for the same provider, except credentials are not inherited
+when the judge URL differs. The legacy `OLLAMA_MODEL` and `OLLAMA_JUDGE_MODEL`
+variables still work for Ollama when their provider-neutral equivalents are absent.
+
+Copy `config/.env.example` to a local `.env` if you want uv to load settings:
 
 ```bash
-uv run --locked -m evals.run --from-report evals/reports/REPORT.json
+uv run --locked --env-file .env uvicorn meridian_qa.api.main:app
 ```
 
-Replay grades each saved answer and its original citations without generating
-a new answer. Cases with no saved answer or changed question history are
-reported as replay errors.
-
+Cloud chat providers receive the question and selected handbook excerpts.
+A cloud judge receives the answer and citations along with the reference material.
+Changing the chat provider does not require rebuilding embeddings.
 
 ## Project layout
 
@@ -77,38 +149,15 @@ tests/                  Automated regression tests
 evals/
   qa_cases.json         Reference questions, answers, and citations
   run.py                Fresh evaluation and saved-reply replay
-  reports/              Evaluation results
+  ui/                   Playwright scenarios, runner, and Word report generator
+  reports/              Evaluation results and reviewed UI baseline
 config/
   .env.example          Example API, answer model, and judge settings
 ```
 
-Run regression tests with `uv run --locked python -m unittest discover -s tests`.
+## Architecture
 
-## Project mind map
-
-```mermaid
-mindmap
-  root((Meridian Vale QA))
-    User experience
-      Streamlit chat
-      Cited answers
-      Saved reply grading
-    Runtime
-      API and exchange storage
-      QA and citation validation
-      Hybrid retrieval
-      Configurable chat providers
-    Handbook data
-      Source PDFs
-      Extracted pages and tables
-      Published SQLite index
-    Verification
-      Regression tests
-      Reference cases
-      Fresh evaluation and replay
-```
-
-## System architecture
+### Component diagram
 
 ```mermaid
 flowchart TD
@@ -142,7 +191,7 @@ flowchart TD
 
 QA owns question interpretation, vocabulary normalization, and ranking hints. Retrieval accepts prepared queries and exposes public methods for ranked evidence and exact records. The chat client selects an adapter independently for answering and judging. The handbook index and the exchange database have separate lifecycles.
 
-## Request flow
+### Request flow
 
 ```mermaid
 sequenceDiagram
@@ -180,51 +229,141 @@ sequenceDiagram
 
 Some catalogue questions and narrowly scoped follow-ups resolve early from the index. For ranked searches, retrieval compares the question embedding with stored vectors and also searches handbook keywords. The response can contain an answer, a partial answer, a clarification, or a statement that evidence is missing. Streamlit displays the reply and the cited filename, PDF page, section, and quote. Evaluating a saved reply is a separate request to `POST /eval`.
 
-## Chat providers
+### Project mind map
 
-Ollama is the default. Set `LLM_PROVIDER` and `LLM_MODEL` for answers.
-`LLM_BASE_URL` overrides the provider's default endpoint and `LLM_API_KEY`
-supplies a bearer token when needed. The `openai-compatible` adapter expects a
-Chat Completions base URL including its API prefix, such as `https://api.openai.com/v1`
-or `http://127.0.0.1:1234/v1`, and a model that supports structured JSON Schema responses.
-
-Set `LLM_JUDGE_PROVIDER`, `LLM_JUDGE_MODEL`, `LLM_JUDGE_BASE_URL`, and
-`LLM_JUDGE_API_KEY` when the judge uses separate settings. The judge inherits
-the answer settings for the same provider, except credentials are not inherited
-when the judge URL differs. The legacy `OLLAMA_MODEL` and `OLLAMA_JUDGE_MODEL`
-variables still work for Ollama when their provider-neutral equivalents are absent.
-
-Copy `config/.env.example` to a local `.env` if you want uv to load settings:
-
-```bash
-uv run --locked --env-file .env uvicorn meridian_qa.api.main:app
+```mermaid
+mindmap
+  root((Meridian Vale QA))
+    User experience
+      Streamlit chat
+      Cited answers
+      Saved reply grading
+    Runtime
+      API and exchange storage
+      QA and citation validation
+      Hybrid retrieval
+      Configurable chat providers
+    Handbook data
+      Source PDFs
+      Extracted pages and tables
+      Published SQLite index
+    Verification
+      Regression tests
+      Reference cases
+      Fresh evaluation and replay
 ```
 
-Cloud chat providers receive the question and selected handbook excerpts.
-A cloud judge receives the answer and citations along with the reference material.
-Changing the chat provider does not require rebuilding embeddings.
+## Testing and evaluation
 
-## Streamlit UI
-
-Start the API first, then run this in another terminal from the project root:
+### Regression tests
 
 ```bash
-uv run --locked --with streamlit streamlit run ui/streamlit_app.py
+uv run --locked python -m unittest discover -s tests
 ```
 
-Streamlit is installed on demand. The UI calls the HTTP API and shows replies,
-citations, and saved-reply grading. Set `MERIDIAN_QA_API_URL` for an API address
-other than `http://127.0.0.1:8000`. See `config/.env.example` for the model and API
-environment settings.
+### Batch evaluation
 
-The welcome screen uses the browser’s timezone for its greeting and offers
-clickable sample questions. A greeting on its own gets a short guide to the
-assistant’s topics. A greeting followed by a question continues through QA.
+Run the reference cases using the configured answer and judge providers.
 
-`GET /coverage` reads the published index for handbook editions, the latest
-explicitly dated guide snapshot, and the placement reporting cutoff. The UI
-displays those dates with separate labels because policies and reports can
-have different effective dates.
+```bash
+uv run --locked -m evals.run
+```
+
+Pass `--case MV-015` to run an individual case. To test grading changes
+against saved replies and citations, use replay mode.
+
+```bash
+uv run --locked -m evals.run --from-report evals/reports/REPORT.json
+```
+
+Replay reports cases with missing saved answers or changed question
+histories as errors.
+
+### Browser evaluation and screenshot report
+
+Start the local API and Streamlit using the commands above. Install Node.js
+20 or later, then run these from the project root:
+
+```bash
+npm --prefix evals/ui ci
+npm --prefix evals/ui exec -- playwright install chromium
+uv run --locked --with python-docx node evals/ui/run.mjs
+```
+
+The runner exercises the actual chat and **Evaluate this reply** controls in
+a fresh browser context for every case. It runs the 26 regression cases in
+`evals/qa_cases.json` and the 10 natural-language relationship scenarios in
+`evals/ui/relationship_cases.json`. The follow-up case sends its two user
+turns in the same chat. The runner uses saved references where the question
+and history match and supplies the expected answer in the form otherwise.
+
+Each run writes `results.json`, PNGs, and `ui-evaluation.docx` under
+`evals/ui/artifacts/`. The Word report groups the submitted inputs, expected
+answer, observed reply, grade, and screenshots by test ID. It includes an
+answer screenshot with the source panel expanded and a second screenshot
+after grading. If a case errors, the runner records the failed stage, saves
+a screenshot when possible, and continues.
+
+For a smaller run or a different local port:
+
+```bash
+uv run --locked --with python-docx node evals/ui/run.mjs \
+  --case MV-016 --case MV-022 --case REL-08 --url http://127.0.0.1:8501
+```
+
+Use `--list` to see the case IDs and questions, `--channel chrome` for
+installed Chrome, or `--timeout SECONDS` to change the per-browser-action
+timeout. To use Firefox, install it with
+`npm --prefix evals/ui exec -- playwright install firefox` and pass
+`--browser firefox`. To rebuild only the Word report:
+
+```bash
+uv run --locked --with python-docx python evals/ui/report.py PATH_TO/results.json
+```
+
+The screenshot directory is ignored by Git. Browser sessions are isolated
+and the runner does not save browser login state.
+
+### UI evaluation findings
+
+The [reviewed Word report](evals/reports/ui-evaluation.docx) records the
+Chromium run from 13 December 2026 (IST). It contains the questions,
+expected answers, actual replies, grades, and 72 screenshots. The run
+measures the chatbot and its in-app evaluator together. The run metadata
+does not identify the answering or grading model.
+
+| Scenario set | Passed | Failed |
+| --- | ---: | ---: |
+| Existing regression cases | 26 | 0 |
+| Natural-language relationship cases | 8 | 2 |
+| **Total** | **34** | **2** |
+
+All four multi-document cases and all four cases with unavailable answers
+passed. The same 26 existing regression cases also scored 26/26 in the
+[earlier batch evaluation](evals/reports/20261212T142403107677Z.json).
+
+| Case | What happened | What to improve |
+| --- | --- | --- |
+| `REL-02` | The question compared 2027 placements for B.Tech Computer Science and PhD Electronics and Communication Engineering. The reply gave 65/81 (80.2%), which belongs to B.Tech ECE. It missed both requested figures, 93/110 (84.5%) for B.Tech CSE and 3/4 (75.0%) for PhD ECE. The evaluator correctly failed the reply, but its explanation misattributed the figure to PhD ECE. | Verify evidence against each programme, degree and cohort in the comparison. Check the evaluator’s programme attribution separately. |
+| `REL-03` | The question asked for yearly B.Tech ECE tuition. The bot asked which semester or year to price. The expected amount was ₹144,000 for two semesters at ₹72,000 each. | Recognize “yearly” as an annual tuition request and show the per-semester basis. |
+
+The Word report is a baseline snapshot for this review. Routine run outputs
+and raw screenshots stay in the ignored artifacts directory.
+
+## Build and publish the index
+
+From the project root:
+
+```bash
+uv run --locked offline/scripts/extract_handbooks.py
+uv run --locked -m offline.scripts.build_index
+uv run --locked -m offline.scripts.build_index --publish
+```
+
+The build writes `offline/index/handbooks.sqlite3`. Publish validates and
+copies it to `src/meridian_qa/index/handbooks.sqlite3`. Restart the API after publishing
+because each worker caches the index. Batch evaluation uses the same published
+index as the API. Publishing only replaces the handbook index.
 
 ## Database schema and lookup design
 
@@ -449,18 +588,3 @@ heading. Shared policy evidence is selected by handbook and section, with
 related sections interleaved to retain supporting evidence from both
 handbooks. These diagrams describe logical lookup relationships over
 `passages`, so they add no physical tables and require no rebuild.
-
-## Build and publish the index
-
-From the project root:
-
-```bash
-uv run --locked offline/scripts/extract_handbooks.py
-uv run --locked -m offline.scripts.build_index
-uv run --locked -m offline.scripts.build_index --publish
-```
-
-The build writes `offline/index/handbooks.sqlite3`. Publish validates and
-copies it to `src/meridian_qa/index/handbooks.sqlite3`. Restart the API after publishing
-because each worker caches the index. Batch evaluation uses the same published
-index as the API. Publishing only replaces the handbook index.

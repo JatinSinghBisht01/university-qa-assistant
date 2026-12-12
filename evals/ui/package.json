@@ -1,0 +1,11 @@
+{
+  "name": "meridian-ui-evaluation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "evaluate": "node run.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.0"
+  }
+}

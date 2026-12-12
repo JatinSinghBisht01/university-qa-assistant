@@ -1,0 +1,62 @@
+[
+  {
+    "id": "REL-01",
+    "type": "answer",
+    "question": "Compare the B.Tech ECE placement rates for 2026 and 2027.",
+    "expected_answer": "2026: 58 of 77 eligible seekers placed (75.3%). 2027: 65 of 81 eligible seekers placed (80.2%). Cite both graduating cohorts."
+  },
+  {
+    "id": "REL-02",
+    "type": "answer",
+    "question": "How did B.Tech Computer Science and PhD Electronics and Communication Engineering compare on placements in 2027?",
+    "expected_answer": "B.Tech CSE: 93 of 110 eligible seekers placed (84.5%). PhD ECE: 3 of 4 eligible seekers placed (75.0%). Keep the two degrees and branches paired correctly."
+  },
+  {
+    "id": "REL-03",
+    "type": "answer",
+    "question": "What’s the yearly tuition for B.Tech Electronics and Communication Engineering?",
+    "expected_answer": "INR 144,000 for two semesters at INR 72,000 per semester. These figures are tuition."
+  },
+  {
+    "id": "REL-04",
+    "type": "answer",
+    "question": "Which department runs the M.Tech in Communication and Signal Processing?",
+    "expected_answer": "The Department of Electronics and Communication Engineering."
+  },
+  {
+    "id": "REL-05",
+    "type": "answer",
+    "question": "How do I renew the GATE Tuition Scholarship?",
+    "expected_answer": "Maintain at least 7.5/10 cumulative GPA, clear all registered courses by year-end, and obtain a satisfactory dissertation progress report if assigned to thesis work. Submit the annual renewal form by 15 July each year, starting in 2028."
+  },
+  {
+    "id": "REL-06",
+    "type": "answer",
+    "question": "I’d like to join the Debate and Literary Society. How do I sign up?",
+    "expected_answer": "Sign in to the Student Portal, open Campus Life, select the society and submit the general membership form. Tournament teams have separate announced tryouts."
+  },
+  {
+    "id": "REL-07",
+    "type": "answer",
+    "question": "Where does the North Circuit shuttle stop?",
+    "expected_answer": "North Transit Exchange, Library Junction, and Meridian Vale Main Gate."
+  },
+  {
+    "id": "REL-08",
+    "type": "answer",
+    "question": "Which lab supports the low-power water tank telemetry project, who leads it, and whom should I contact about lab access?",
+    "expected_answer": "Dr. Ritika Rao leads the project, which uses the Signals and Embedded Systems Lab. Contact Nikhil Varma for lab access at sel.lab@meridianvale.example. Cite the project, lead, lab, and contact evidence."
+  },
+  {
+    "id": "REL-09",
+    "type": "answer",
+    "question": "I’m in my second year of B.Tech ECE. Which active research projects can I apply for?",
+    "expected_answer": "Two projects match the programme and year: Resilient Campus Data Pipeline, requiring Python and Git, and Low-Power Water Tank Telemetry, requiring basic circuits and Python. The FPGA project requires year three or above. Treat skills as unconfirmed."
+  },
+  {
+    "id": "REL-10",
+    "type": "answer",
+    "question": "Can I join the Classroom Acoustic Monitoring Prototype project?",
+    "expected_answer": "The project is listed as completed and the handbook has no active opening for it. Cite the completed-project entry."
+  }
+]
