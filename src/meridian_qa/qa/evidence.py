@@ -3,6 +3,7 @@ import re
 
 
 from meridian_qa.qa.intent import handbooks
+from meridian_qa.qa.policy_links import linked_evidence
 from meridian_qa.qa.vocabulary import interpret_text
 from meridian_qa.retrieval.handbooks import SearchQuery
 
@@ -61,4 +62,6 @@ def prioritize(question, context, ranked, rows):
             for row in rows:
                 if re.search(evidence, row["text"], re.I):
                     selected[row["id"]] = row
+    for row in linked_evidence(question, rows):
+        selected.setdefault(row["id"], row)
     return list(selected.values()) + [row for row in ranked if row.get("id") not in selected]
