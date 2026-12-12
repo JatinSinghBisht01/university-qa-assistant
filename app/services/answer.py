@@ -5,9 +5,9 @@ import re
 
 from app.models.handbooks import Retriever
 from app.services.vocabulary import interpret_text
-from app.services.intent import clarification
+from app.services.intent import clarification, fee_clarification
 from app.services.ollama import STRING, chat, obj
-from app.services.structured_facts import department_head_fact, placement_fact
+from app.services.structured_facts import attendance_fact, department_head_fact, placement_fact, unresolved
 
 
 # Demonstrations use invented example records, never live handbook evidence.
@@ -95,7 +95,7 @@ def answer(question, history=()):
     if history:
         query = chat("Rewrite the latest question as a standalone retrieval question. "
                      "Resolve references from history, preserve changed branches and years, and "
-                     "leave unrelated new questions alone. Do not answer or add facts.",
+                     "leave unrelated new questions alone. Fill a detail only if the user supplied it, including in a reply to a clarification. Keep unresolved choices open. Do not answer or add facts.",
                      {"history": history[-6:], "question": question}, obj({"query": STRING}))["query"].strip()
         if not query:
             query = question
@@ -105,8 +105,12 @@ def answer(question, history=()):
     parts = re.split(r"(?:,?\s+and\s+|[?;]\s*)(?=(?:what|how|who|when|where|which|can|does|is)\b)",
                      query, flags=re.I)
     rows = index().rows.values()
-    facts = [placement_fact(part, query, rows) or department_head_fact(part, rows)
-             for part in parts]
+    facts = []
+    for part in parts:
+        fact = placement_fact(part, query, rows) or department_head_fact(part, rows) or attendance_fact(part, rows)
+        if fact is None and (prompt := fee_clarification(part, query)):
+            fact = unresolved("clarify", prompt)
+        facts.append(fact)
     if len(parts) > 1 or any(fact is not None for fact in facts):
         results = []
         for part, fact in zip(parts, facts, strict=True):
@@ -153,7 +157,7 @@ def answer_from_passages(query, *, context=None):
         "(e.g. median instead of highest) is insufficient. For a compound question with only "
         "some answers supported, choose partial. For answer or partial, return one short factual "
         "claim per item, its supporting source number and an exact, contiguous supporting quote "
-        "from that source. Preserve units, dates and denominators. Leave unused fields empty.",
+        "from that source. If an eligibility rule has an exception that could apply, state it with the approval and deadline conditions. Preserve units, dates and denominators. Leave unused fields empty.",
         {"question": query, "request_context": context or query, "excerpts": [{"source": i, "text": p["text"]}
                                          for i, p in enumerate(passages, 1)]}, schema, ANSWER_EXAMPLES)
     status = result.get("status")

@@ -64,8 +64,23 @@ def placement_fact(part, query, rows):
                 or (not codes and not any(contains(query, alias) for alias in aliases))):
             continue
         candidates.append((year[1], row, quote, match))
+    overall = re.search(r"\b(?:overall|university-wide|all[ -]programmes|across all (?:degrees|programmes))\b", part, re.I)
+    if overall and not re.search(r"\bmedian\b", part, re.I):
+        if len(years) != 1:
+            return unresolved("clarify", "Which graduating year should I use for the overall placement rate?")
+        year = next(iter(years))
+        for row in rows:
+            if (row["file"].startswith("Meridian_Vale_Internships_")
+                    and row["section"].endswith(f"Class of {year}")):
+                quote = row["text"].partition("\n")[2]
+                if quote.startswith("All programmes:"):
+                    return cited(f"**Class of {year}, all programmes.** {quote}", row, quote)
+        return unresolved("missing", f"I couldn’t verify an overall placement rate for {year}.")
     if len(years) != 1:
-        return unresolved("clarify", "Which graduating year should I use for the placement figures?")
+        if len({item[3]["code"] for item in candidates}) == 1:
+            return unresolved("clarify", "Which graduating year should I use for the placement figures?")
+        return unresolved("clarify", "Which graduating year should I use, and do you want a "
+                          "specific programme or the rate across all programmes?")
     selected = [item for item in candidates if item[0] in years]
     if len(selected) != 1:
         if len(selected) > 1:
@@ -102,3 +117,35 @@ def department_head_fact(part, rows):
     match, row = next(iter(matches.values()))
     return cited(f"**{match['name']}** is the Head of {match['department']}.",
                  row, match[0].removeprefix(" / ").strip())
+
+
+def attendance_fact(part, rows):
+    """Read the threshold and exception together for numeric attendance questions."""
+    if not (re.search(r"\battendance\b", part, re.I) and
+            re.search(r"\b(?:exam\w*|sit|eligible|condonation)\b", part, re.I)):
+        return None
+    values = re.findall(r"(\d+(?:\.\d+)?)\s*%", part)
+    if len(values) != 1 or not 0 <= float(values[0]) <= 100:
+        return None
+    attendance = float(values[0])
+    for row in rows:
+        if not (row["file"].startswith("Meridian_Vale_Programmes_") and
+                row["subsection"].endswith("Attendance and exam eligibility")):
+            continue
+        quote = row["text"].partition("\n")[2]
+        minimum = re.search(r"need at least (\d+)% attendance", quote)
+        exception = re.search(r"A student at (\d+)% to below (\d+)% may apply for condonation (.+?\.) "
+                              r"(The Dean \(Academic\) decides before the exam\.)", quote)
+        if not minimum or not exception or minimum[1] != exception[2]:
+            continue
+        threshold, lower = int(minimum[1]), int(exception[1])
+        if attendance >= threshold:
+            reply = f"At **{attendance:g}%**, you meet the {threshold}% attendance requirement for the course."
+        elif attendance >= lower:
+            reply = (f"At **{attendance:g}%**, you can sit the exam if the Dean (Academic) approves condonation. "
+                     f"Apply {exception[3]} {exception[4]}")
+        else:
+            reply = (f"At **{attendance:g}%**, you fall below the {lower}% lower limit for condonation "
+                     f"and do not meet the {threshold}% exam attendance requirement.")
+        return cited(reply, row, quote)
+    return None
