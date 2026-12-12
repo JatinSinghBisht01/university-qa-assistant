@@ -50,3 +50,7 @@ KnowledgeGraphRag - Colab.pdf
 KnowledgeGraphRag-2.ipynb
 
 qa_exchanges.sqlite3
+
+# Playwright UI evaluation
+evals/ui/node_modules/
+evals/ui/artifacts/
