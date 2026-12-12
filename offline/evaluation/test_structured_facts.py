@@ -24,7 +24,12 @@ class StructuredFactsTests(unittest.TestCase):
                          "sources": [{"file": "companion.pdf", "page": 1}]}
             with patch("app.services.answer.answer_from_passages", return_value=companion) as prose:
                 result = answer(cases[case_id]["question"])
-            prose.assert_called_once()
+            if case_id == "MV-016":
+                prose.assert_not_called()
+                self.assertIn("267,000", result["reply"])
+            else:
+                prose.assert_not_called()
+                self.assertIn("Strain Monitoring", result["reply"])
             self.assertEqual(result["status"], "answer")
             self.assertIn(fact, result["reply"])
             self.assertIn("[2]", result["reply"])
