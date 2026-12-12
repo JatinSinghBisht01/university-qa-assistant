@@ -16,11 +16,11 @@ class CompoundEvidenceTests(unittest.TestCase):
         good = {"status": "answer", "reply": "Dr. Ritika Rao leads it. [1]",
                 "sources": [{"page": 4}]}
         missing = {"status": "missing", "reply": "Evidence unavailable.", "sources": []}
-        question = "Who leads the low-power water tank telemetry project and what skills do applicants need?"
+        question = "Who leads the materials project and what skills do applicants need?"
         with patch("app.services.answer.answer_from_passages", side_effect=[good, missing]) as generate:
             result = answer(question)
         self.assertEqual(generate.call_count, 2)
-        self.assertIn("telemetry", generate.call_args.kwargs["context"])
+        self.assertIn("materials project", generate.call_args.kwargs["context"])
         self.assertEqual(result["status"], "partial")
         self.assertIn("what skills do applicants need?", result["reply"])
         self.assertIn("Dr. Ritika Rao", result["reply"])

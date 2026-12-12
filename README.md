@@ -39,6 +39,17 @@ Set `OLLAMA_JUDGE_MODEL` to choose a separate installed model.
 For a batch run that generates fresh answers, use
 `uv run --locked -m offline.scripts.evaluate`.
 
+To test a grading change against answers from an existing report, replay the
+saved replies with the current reference cases:
+
+```bash
+uv run --locked -m offline.scripts.evaluate --from-report offline/evaluation/reports/REPORT.json
+```
+
+Replay grades each saved answer and its original citations without generating
+a new answer. Cases with no saved answer or changed question history are
+reported as replay errors.
+
 
 ## Backend layout
 

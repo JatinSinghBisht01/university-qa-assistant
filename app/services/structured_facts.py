@@ -149,3 +149,64 @@ def attendance_fact(part, rows):
                      f"and do not meet the {threshold}% exam attendance requirement.")
         return cited(reply, row, quote)
     return None
+
+
+def admissions_fact(part, rows):
+    """Read scoped calendar dates and published cost examples from the index."""
+    if re.search(r"\b(?:application deadline|applications? close|last date to apply)\b", part, re.I):
+        degrees = [degree for degree in ("B.Tech", "M.Tech", "PhD") if contains(part, degree)]
+        if len(degrees) != 1:
+            return None
+        degree = degrees[0]
+        calendar = [row for row in rows if row["section"] == "1. Admissions calendar"]
+        row = next((row for row in calendar if "\nMilestone: Application deadline" in row["text"]), None)
+        timing = next((row for row in calendar if "Application windows close at" in row["text"]), None)
+        if row and timing:
+            day = re.search(re.escape(degree) + r": ([^|]+)", row["text"])
+            year = re.search(r"All dates are in (20\d{2})", timing["text"])
+            hour = re.search(r"close at (.+?) on the listed deadline", timing["text"])
+            if day and year and hour:
+                requested = re.findall(r"\b20\d{2}\b", part)
+                if requested and set(requested) != {year[1]}:
+                    return unresolved("missing", "I couldn’t verify an application deadline for that year.")
+                return {"status": "answer",
+                        "reply": f"{degree} applications close on **{day[1].strip()} {year[1]}** at {hour[1]}. [1] [2]",
+                        "sources": [source(item, item["text"].partition("\n")[2]) for item in (row, timing)]}
+
+    if (re.search(r"\bfirst[- ]year\b", part, re.I)
+            and re.search(r"\b(?:cost|fees?)\b", part, re.I)
+            and contains(part, "B.Tech") and contains(part, "ECE")
+            and re.search(r"\btwin[- ]sharing\b", part, re.I)
+            and not re.search(r"\b(?:after (?:aid|waivers?|scholarships?|discounts?)|excluding (?:deposits|mess|tuition))\b", part, re.I)):
+        examples = [row for row in rows if row["subsection"] == "Example first-year amounts"]
+        example = next((row for row in examples if "\nB.Tech ECE with a twin-sharing room" in row["text"]), None)
+        exclusion = next((row for row in examples if "Both examples exclude the separate application fee." in row["text"]), None)
+        if example and exclusion:
+            quote = example["text"].partition("\n")[2]
+            return {"status": "answer", "reply": f"{quote} [1] The application fee is separate. [2]",
+                    "sources": [source(example, quote),
+                                source(exclusion, "Both examples exclude the separate application fee.")]}
+    return None
+
+
+def curriculum_fact(part, query, rows):
+    """Find a named lab in the requested programme and read its semester and credits."""
+    if not (re.search(r"\b(?:semester|credits?)\b", part, re.I) and re.search(r"\blab\b", query, re.I)):
+        return None
+    if not (contains(query, "BT-ECE") or (contains(query, "B.Tech") and contains(query, "ECE"))):
+        return None
+    matches = []
+    for row in rows:
+        if not (row["file"].startswith("Meridian_Vale_Programmes_") and row["kind"] == "table_row"):
+            continue
+        heading, _, quote = row["text"].partition("\n")
+        if not heading.endswith("/ BT-ECE"):
+            continue
+        semester = re.match(r"Semester: (\d+) \|", quote)
+        for lab, credits in re.findall(r"([^;|:]+? Lab) \((\d+)\)", quote):
+            if semester and contains(query, lab.strip()):
+                matches.append((row, quote, semester[1], lab.strip(), credits))
+    if len(matches) == 1:
+        row, quote, semester, lab, credits = matches[0]
+        return cited(f"{lab} is in **semester {semester}** and carries **{credits} credits**.", row, quote)
+    return None

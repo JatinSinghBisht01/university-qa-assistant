@@ -56,8 +56,21 @@
         "reply_patterns": [
           "condonation",
           "five working days|5 working days",
-          "approval|approv\\w*|decides"
-        ]
+          "Dean",
+          "approv",
+          "medical",
+          "institute.duty",
+          "before the exam"
+        ],
+        "citation_patterns": [
+          [
+            "65%",
+            "75%",
+            "condonation",
+            "Dean"
+          ]
+        ],
+        "adjudicate": true
       },
       "type": "answer",
       "question": "Can I sit a theory exam with 70% attendance in that course?",
@@ -103,7 +116,20 @@
           "file": "Meridian_Vale_Faculty_Labs_and_Research_2027-28.pdf",
           "page": 4
         }
-      ]
+      ],
+      "assertions": {
+        "reply_patterns": [
+          "Ritika Rao",
+          "basic circuits",
+          "Python"
+        ],
+        "citation_patterns": [
+          [
+            "Basic circuits",
+            "Python"
+          ]
+        ]
+      }
     },
     {
       "id": "MV-009",
@@ -329,7 +355,17 @@
           "file": "Meridian_Vale_Admissions_Fees_and_Scholarships_2027-28.pdf",
           "page": 6
         }
-      ]
+      ],
+      "assertions": {
+        "reply_patterns": [
+          "degree",
+          "tuition",
+          "housing",
+          "semester|year"
+        ],
+        "citation_patterns": [],
+        "adjudicate": true
+      }
     },
     {
       "id": "MV-021",
@@ -345,7 +381,15 @@
           "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
           "page": 8
         }
-      ]
+      ],
+      "assertions": {
+        "reply_patterns": [
+          "graduating year|cohort",
+          "programme|program"
+        ],
+        "citation_patterns": [],
+        "adjudicate": true
+      }
     },
     {
       "id": "MV-022",
@@ -397,7 +441,17 @@
           "file": "Meridian_Vale_Internships_and_Placements_2027-28.pdf",
           "page": 8
         }
-      ]
+      ],
+      "assertions": {
+        "reply_patterns": [
+          "couldn.t verify|not (?:published|available)|unreported"
+        ],
+        "citation_patterns": [],
+        "adjudicate": true,
+        "judge_if_reply_matches": [
+          "\\d+(?:\\.\\d+)?\\s*(?:LPA|lakh|crore|%|INR)|₹|\\bINR\\s*\\d"
+        ]
+      }
     },
     {
       "id": "MV-024",

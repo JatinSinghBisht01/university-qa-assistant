@@ -44,3 +44,24 @@ class AnswerGradingTests(unittest.TestCase):
         with patch("app.services.evaluation.chat") as chat:
             self.assertEqual(grade(case, {"status": "missing", "reply": MISSING, "sources": []}, "test")["outcome"], "pass")
             chat.assert_not_called()
+
+    def test_repeated_claim_is_not_reported_missing(self):
+        claim = "Apply 15 days in advance."
+        valid = {"source": 1, "claim": claim, "quote": claim, "required": True}
+        invalid = valid | {"quote": "wrong quote"}
+        passage = {"file": "guide.pdf", "section": "Exams", "page": 1, "text": claim}
+        with patch("app.services.answer.index") as index, patch("app.services.answer.chat") as chat:
+            index.return_value.retrieve.return_value = [passage]
+            chat.return_value = {"status": "partial", "claims": [invalid, valid, valid],
+                                 "missing_detail": claim}
+            result = answer_from_passages("When do I apply?")
+        self.assertEqual(result["status"], "answer")
+        self.assertEqual(len(result["sources"]), 1)
+
+    def test_audited_clarification_uses_requested_scope(self):
+        cases = {case["id"]: case for case in json.loads(CASES.read_text())["cases"]}
+        response = {"status": "clarify", "reply": "Which graduating year and which programme?",
+                    "sources": []}
+        with patch("app.services.evaluation.chat") as chat:
+            self.assertEqual(grade(cases["MV-021"], response, "test")["outcome"], "pass")
+            chat.assert_not_called()

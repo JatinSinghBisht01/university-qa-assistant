@@ -19,7 +19,8 @@ def handbooks(query):
 def fee_clarification(part, context):
     """Ask for missing programme and cost scope on underspecified study-cost requests."""
     if (not re.search(r"\b(?:cost|fees?|tuition|how much .{0,35}pay)\b", part, re.I)
-            or re.search(r"\b(?:application|refund|withdrawal|deposit|mess only|late fee|hostel fees|room fees|room costs?|shuttle|pass|fare)\b", part, re.I)):
+            or re.search(r"\b(?:scholarships?|grants?|fellowships?|refund\w*|withdraw\w*)\b", context, re.I)
+            or re.search(r"\b(?:application|deposit|mess only|late fee|hostel fees|room fees|room costs?|shuttle|pass|fare)\b", part, re.I)):
         return None
     scope = part if re.search(r"\b(?:B\.Tech|M\.Tech|PhD|(?:BT|MT|PHD)-[A-Z]+)\b", part, re.I) else context
     missing = []
