@@ -1,17 +1,22 @@
 """Build an atomic SQLite snapshot of the Meridian Vale passages and vectors."""
+import argparse
+from contextlib import closing
 import hashlib
 import json
 import math
 from pathlib import Path
 import re
+import shutil
 import sqlite3
 import struct
 import subprocess
 import tempfile
 
-ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "extracted/pages.jsonl"
-INDEX = ROOT / "index/handbooks.sqlite3"
+from app.config import EMBEDDING_HELPER, INDEX as RUNTIME_INDEX
+
+OFFLINE = Path(__file__).resolve().parents[1]
+INDEX = OFFLINE / "index" / "handbooks.sqlite3"
+SOURCE = OFFLINE / "extracted" / "pages.jsonl"
 
 
 def page_blocks(page):
@@ -20,7 +25,7 @@ def page_blocks(page):
     previous = None
     for block in page["blocks"]:
         if block["type"] == "text" and "y" not in block:
-            raise ValueError("Run scripts/extract_handbooks.py to refresh layout metadata")
+            raise ValueError("Run offline/scripts/extract_handbooks.py to refresh layout metadata")
         if block["type"] == "text" and not 35 < block["y"] < 805:
             continue
         if block["type"] == "text":
@@ -82,7 +87,7 @@ def build():
     with tempfile.TemporaryDirectory(dir=INDEX.parent) as tmp:
         cache = Path(tempfile.gettempdir()) / "meridian-swift-cache"
         result = subprocess.run(
-            ["swift", "-module-cache-path", str(cache), str(ROOT / "scripts/embed.swift")],
+            ["swift", "-module-cache-path", str(cache), str(EMBEDDING_HELPER)],
             input=json.dumps([row[-1] for row in rows]), text=True, stdout=subprocess.PIPE, check=True)
         batch = json.loads(result.stdout)
         dest = Path(tmp) / INDEX.name
@@ -112,5 +117,29 @@ def build():
     print(f"Indexed {len(rows)} passages with {dim}-dimensional vectors in {INDEX}")
 
 
+def publish():
+    """Validate the staged copy and replace the live index atomically."""
+    if not INDEX.is_file():
+        raise SystemExit("Build the offline index before publishing.")
+    RUNTIME_INDEX.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=RUNTIME_INDEX.parent) as tmp:
+        staged = Path(tmp) / INDEX.name
+        shutil.copyfile(INDEX, staged)
+        with closing(sqlite3.connect(staged.as_uri() + "?mode=ro", uri=True)) as db:
+            if db.execute("PRAGMA quick_check").fetchone() != ("ok",):
+                raise SystemExit("The offline index failed SQLite validation.")
+            if not db.execute("SELECT count(*) FROM passages").fetchone()[0]:
+                raise SystemExit("The offline index contains no passages.")
+            db.execute("SELECT value FROM metadata WHERE key = 'dimension'").fetchone()
+            db.execute("SELECT rowid FROM keywords WHERE keywords MATCH 'university' LIMIT 1").fetchone()
+        staged.replace(RUNTIME_INDEX)
+    print(f"Published {RUNTIME_INDEX}. Restart the API to reload the index.")
+
+
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--publish", action="store_true", help="Publish the existing offline index to the app.")
+    if parser.parse_args().publish:
+        publish()
+    else:
+        build()

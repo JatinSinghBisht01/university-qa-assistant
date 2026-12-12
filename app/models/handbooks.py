@@ -1,5 +1,4 @@
 """Hybrid retrieval over the persisted Meridian Vale index."""
-import argparse
 import json
 import math
 import re
@@ -9,9 +8,9 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from build_index import INDEX, ROOT
-from vocabulary import interpret_text
-from intent import handbooks
+from app.config import EMBEDDING_HELPER, INDEX
+from app.services.vocabulary import interpret_text
+from app.services.intent import handbooks
 
 STOP = set("a an the are is was were do does did has have can could would will what which who when how why me my i we you it its to of or and for in with as on at by from that much about".split())
 
@@ -53,7 +52,7 @@ class Retriever:
 
     def rank_many(self, questions):
         cache = Path(tempfile.gettempdir()) / "meridian-swift-cache"
-        run = subprocess.run(["swift", "-module-cache-path", str(cache), str(ROOT / "scripts/embed.swift")],
+        run = subprocess.run(["swift", "-module-cache-path", str(cache), str(EMBEDDING_HELPER)],
                              input=json.dumps([interpret_text(q) for q in questions]), text=True, stdout=subprocess.PIPE, check=True)
         batch = json.loads(run.stdout)
         if any(str(batch[key]) != self.meta[key] for key in ("dimension", "revision")):
@@ -91,11 +90,3 @@ class Retriever:
                             scores[passage_id] += 0.018
                 ranked.append(sorted(scores, key=scores.get, reverse=True))
         return ranked
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("question")
-    parser.add_argument("-k", type=int, default=5)
-    args = parser.parse_args()
-    print(json.dumps(Retriever().retrieve(args.question, args.k), indent=2, ensure_ascii=False))

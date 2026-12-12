@@ -1,11 +1,8 @@
-"""Run with uv run --locked python -m unittest discover -s evaluation."""
-import sys
+"""Run with uv run --locked python -m unittest discover -s offline/evaluation."""
 import unittest
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from intent import clarification, handbooks
-from vocabulary import interpret_text
+from app.services.intent import clarification, handbooks
+from app.services.vocabulary import interpret_text
 
 
 class QuestionIntentTests(unittest.TestCase):

@@ -1,16 +1,13 @@
 """Answer questions from the indexed Meridian Vale handbooks using local Ollama."""
-import argparse
 from difflib import get_close_matches
 from functools import lru_cache
-import json
-import os
 import re
-from urllib.error import URLError
-from urllib.request import Request, urlopen
 
-from retrieve import Retriever
-from vocabulary import interpret_text
-from intent import clarification
+from app.models.handbooks import Retriever
+from app.services.vocabulary import interpret_text
+from app.services.intent import clarification
+from app.services.ollama import STRING, chat, obj
+from app.services.structured_facts import department_head_fact, placement_fact
 
 
 # Demonstrations use invented example records, never live handbook evidence.
@@ -36,31 +33,6 @@ ANSWER_EXAMPLES = [
 ]
 
 
-def chat(instruction, payload, schema, examples=()):
-    messages = [{"role": "system", "content": instruction}]
-    for request, response in examples:
-        messages.extend([{"role": "user", "content": json.dumps(request)},
-                         {"role": "assistant", "content": json.dumps(response)}])
-    messages.append({"role": "user", "content": json.dumps(payload, ensure_ascii=False)})
-    body = {"model": os.getenv("OLLAMA_MODEL", "llama3.2"), "stream": False,
-            "options": {"temperature": 0, "num_ctx": 8192}, "format": schema,
-            "messages": messages}
-    request = Request("http://127.0.0.1:11434/api/chat", data=json.dumps(body).encode(),
-                      headers={"Content-Type": "application/json"})
-    try:
-        with urlopen(request, timeout=120) as response:
-            return json.loads(json.load(response)["message"]["content"])
-    except (URLError, TimeoutError) as exc:
-        raise RuntimeError("Unable to use local Ollama. Run 'ollama serve' and check "
-                           "that the model selected by OLLAMA_MODEL is installed.") from exc
-
-
-def obj(fields):
-    return {"type": "object", "properties": fields, "required": list(fields),
-            "additionalProperties": False}
-
-
-STRING = {"type": "string"}
 MISSING = "I couldn’t verify that information in the retrieved Meridian Vale handbook passages."
 
 
@@ -130,8 +102,35 @@ def answer(question, history=()):
         if catalogue := catalogue_answer(query):
             return catalogue
     query = interpret_text(query)
+    parts = re.split(r",?\s+and\s+(?=(?:what|how|who|when|where|which|can|does|is)\b)",
+                     query, flags=re.I)
+    rows = index().rows.values()
+    facts = [placement_fact(part, query, rows) or department_head_fact(part, rows)
+             for part in parts]
+    if any(fact is not None for fact in facts):
+        results = [fact if fact is not None else answer_from_passages(part)
+                   for part, fact in zip(parts, facts, strict=True)]
+        if len(results) == 1:
+            return results[0]
+        sources, replies = [], []
+        for result in results:
+            offset = len(sources)
+            reply = re.sub(r"\[(\d+)\]", lambda m: f"[{offset + int(m[1])}]", result["reply"])
+            replies.append(reply)
+            sources.extend(result["sources"])
+        if all(result["status"] == "answer" for result in results):
+            status = "answer"
+        elif sources:
+            status = "partial"
+        else:
+            status = "clarify" if any(result["status"] == "clarify" for result in results) else "missing"
+        return {"status": status, "reply": "\n\n".join(replies), "sources": sources}
     if prompt := clarification(query):
         return {"status": "clarify", "reply": prompt, "sources": []}
+    return answer_from_passages(query)
+
+
+def answer_from_passages(query):
     passages = index().retrieve(query, k=8)
     schema = obj({"status": {"enum": ["answer", "partial", "clarify", "missing"]},
                   "clarification": STRING,
@@ -174,31 +173,3 @@ def answer(question, history=()):
     if status == "partial":
         lines.append("The retrieved passages support only part of the request.")
     return {"status": status, "reply": "\n".join(lines), "sources": sources}
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("question", nargs="?", help="Omit for an interactive conversation")
-    args = parser.parse_args()
-    history = []
-    while True:
-        try:
-            question = args.question or input("You: ").strip()
-            if not question:
-                break
-            result = answer(question, history)
-        except (EOFError, KeyboardInterrupt):
-            break
-        except RuntimeError as exc:
-            parser.exit(1, f"{exc}\n")
-        print(result["reply"])
-        for i, source in enumerate(result["sources"], 1):
-            print(f"[{i}] {source['file']}, page {source['page']} — {source['section']}")
-        if args.question:
-            break
-        history.extend([{"role": "user", "content": question},
-                        {"role": "assistant", "content": result["reply"]}])
-
-
-if __name__ == "__main__":
-    main()
