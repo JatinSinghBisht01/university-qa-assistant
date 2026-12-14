@@ -9,10 +9,10 @@ import re
 import shutil
 import sqlite3
 import struct
-import subprocess
 import tempfile
 
-from meridian_qa.config import EMBEDDING_HELPER, INDEX as RUNTIME_INDEX
+from meridian_qa.config import INDEX as RUNTIME_INDEX
+from meridian_qa.retrieval.embeddings import OllamaEmbeddings
 
 OFFLINE = Path(__file__).resolve().parents[1]
 INDEX = OFFLINE / "index" / "handbooks.sqlite3"
@@ -78,19 +78,25 @@ def records(pages):
                    kind, context + "\n" + body)
 
 
-def build():
+def build(output=INDEX):
     raw = SOURCE.read_bytes()
     rows = list(records(map(json.loads, raw.splitlines())))
     if not rows:
         raise ValueError("No indexable records")
-    INDEX.parent.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=INDEX.parent) as tmp:
-        cache = Path(tempfile.gettempdir()) / "meridian-swift-cache"
-        result = subprocess.run(
-            ["swift", "-module-cache-path", str(cache), str(EMBEDDING_HELPER)],
-            input=json.dumps([row[-1] for row in rows]), text=True, stdout=subprocess.PIPE, check=True)
-        batch = json.loads(result.stdout)
-        dest = Path(tmp) / INDEX.name
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+        embedder = OllamaEmbeddings.from_env()
+        metadata = embedder.metadata()
+        vectors = []
+        for offset in range(0, len(rows), 32):
+            texts = [row[-1] for row in rows[offset:offset + 32]]
+            vectors.extend(embedder.embed(texts, prefix=metadata["document_prefix"]))
+        if metadata != embedder.metadata():
+            raise ValueError("Embedding model changed during the index build.")
+        dim = len(vectors[0])
+        if any(len(vector) != dim for vector in vectors):
+            raise ValueError("Embedding dimensions changed during the index build.")
+        dest = Path(tmp) / output.name
         db = sqlite3.connect(dest)
         try:
             db.executescript("""
@@ -99,8 +105,7 @@ def build():
                 CREATE VIRTUAL TABLE keywords USING fts5(text, content='passages', content_rowid='id');
                 CREATE TABLE metadata(key TEXT PRIMARY KEY, value TEXT);
             """)
-            dim = batch["dimension"]
-            for row, vector in zip(rows, batch["vectors"], strict=True):
+            for row, vector in zip(rows, vectors, strict=True):
                 norm = math.sqrt(sum(x*x for x in vector))
                 if not norm or not math.isfinite(norm):
                     raise ValueError("Invalid embedding")
@@ -108,13 +113,13 @@ def build():
                 db.execute("INSERT INTO passages VALUES(NULL,?,?,?,?,?,?,?,?)", (*row, packed))
             db.execute("INSERT INTO keywords(keywords) VALUES('rebuild')")
             db.executemany("INSERT INTO metadata VALUES(?,?)", {
-                "model": "Apple NLEmbedding English sentence embedding", "revision": batch["revision"],
+                **metadata,
                 "dimension": dim, "source_sha256": hashlib.sha256(raw).hexdigest()}.items())
             db.commit()
         finally:
             db.close()
-        dest.replace(INDEX)
-    print(f"Indexed {len(rows)} passages with {dim}-dimensional vectors in {INDEX}")
+        dest.replace(output)
+    print(f"Indexed {len(rows)} passages with {dim}-dimensional vectors in {output}")
 
 
 def publish():
@@ -130,8 +135,16 @@ def publish():
                 raise SystemExit("The offline index failed SQLite validation.")
             if not db.execute("SELECT count(*) FROM passages").fetchone()[0]:
                 raise SystemExit("The offline index contains no passages.")
-            db.execute("SELECT value FROM metadata WHERE key = 'dimension'").fetchone()
-            db.execute("SELECT rowid FROM keywords WHERE keywords MATCH 'university' LIMIT 1").fetchone()
+            metadata = dict(db.execute("SELECT key,value FROM metadata"))
+            OllamaEmbeddings.from_env().validate_index(metadata)
+            dimension = int(metadata["dimension"])
+            if dimension < 1 or db.execute(
+                "SELECT 1 FROM passages WHERE vector IS NULL OR length(vector) != ? LIMIT 1",
+                (dimension * 4,),
+            ).fetchone():
+                raise SystemExit("The offline index contains incompatible vectors.")
+            if not db.execute("SELECT rowid FROM keywords WHERE keywords MATCH 'admissions' LIMIT 1").fetchone():
+                raise SystemExit("The offline index failed the handbook keyword lookup check.")
         staged.replace(RUNTIME_INDEX)
     print(f"Published {RUNTIME_INDEX}. Restart the API to reload the index.")
 
@@ -139,7 +152,11 @@ def publish():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publish", action="store_true", help="Publish the existing offline index to the app.")
-    if parser.parse_args().publish:
+    parser.add_argument("--output", type=Path, help="Build an isolated candidate index at this path.")
+    args = parser.parse_args()
+    if args.publish:
+        if args.output is not None:
+            parser.error("--output applies to builds only.")
         publish()
     else:
-        build()
+        build(args.output or INDEX)

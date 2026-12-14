@@ -13,4 +13,4 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.setuptools.package-data]
-meridian_qa = ["resources/*.swift", "resources/*.tsv"]
+meridian_qa = ["resources/*.tsv"]

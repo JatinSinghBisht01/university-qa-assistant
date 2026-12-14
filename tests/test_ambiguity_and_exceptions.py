@@ -35,3 +35,11 @@ class AmbiguityAndExceptionsTests(unittest.TestCase):
                 self.assertEqual(result["status"], "answer")
                 self.assertIn(expected, result["reply"])
                 self.assertIn("Below 65%, condonation is unavailable.", result["sources"][0]["quote"])
+
+    def test_exam_accommodation_deadline_includes_route_and_exception(self):
+        result = answer("How far in advance should I request routine exam accommodations?")
+        self.assertEqual(result["status"], "answer")
+        self.assertIn("15 working days", result["reply"])
+        self.assertIn("urgent or late requests individually", result["reply"])
+        self.assertIn("Student Portal > Accessibility", result["reply"])
+        self.assertTrue(any("Accessibility Office coordinates" in item["quote"] for item in result["sources"]))

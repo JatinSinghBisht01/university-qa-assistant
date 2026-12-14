@@ -1,0 +1,907 @@
+{
+  "runs": [
+    {
+      "started_at": "2026-12-14T17:00:37.603260+00:00",
+      "regraded_from": "evals/reports/20261212T070354282235Z.json",
+      "judge_provider": "ollama",
+      "judge_model": "llama3.2",
+      "total": 26,
+      "counts": {
+        "fail": 15,
+        "pass": 10,
+        "error": 1
+      },
+      "dimension_counts": {
+        "answer_content": {
+          "fail": 12,
+          "pass": 13
+        },
+        "citation_support": {
+          "fail": 11,
+          "pass": 14
+        },
+        "response_status": {
+          "fail": 14,
+          "pass": 11
+        }
+      },
+      "by_type": {
+        "answer": {
+          "fail": 11,
+          "pass": 4
+        },
+        "multi_document": {
+          "error": 1,
+          "fail": 3
+        },
+        "clarify": {
+          "pass": 2
+        },
+        "follow_up": {
+          "fail": 1
+        },
+        "unanswered": {
+          "pass": 4
+        }
+      },
+      "cases": [
+        {
+          "id": "MV-001",
+          "outcome": "fail",
+          "dimensions": {
+            "answer_content": false,
+            "citation_support": false,
+            "response_status": false
+          },
+          "reason": "The response states it couldn't be verified, but the expected answer provides a specific date."
+        },
+        {
+          "id": "MV-002",
+          "outcome": "fail",
+          "dimensions": {
+            "answer_content": false,
+            "citation_support": false,
+            "response_status": false
+          },
+          "reason": "The reply partially answers the question, but the requested detail (the condition for GATE EE) is not verified."
+        },
+        {
+          "id": "MV-003",
+          "outcome": "fail",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": false
+          },
+          "reason": "The reply provides the required information and the quote from the PDF supports it."
+        },
+        {
+          "id": "MV-004",
+          "outcome": "fail",
+          "dimensions": {
+            "answer_content": false,
+            "citation_support": false,
+            "response_status": false
+          },
+          "reason": "The response does not address the specific question and instead asks for more information."
+        },
+        {
+          "id": "MV-005",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "Scored against the audited case requirements."
+        },
+        {
+          "id": "MV-006",
+          "outcome": "fail",
+          "dimensions": {
+            "answer_content": false,
+            "citation_support": false,
+            "response_status": false
+          },
+          "reason": "The reply does not provide the expected answer and instead states that the information could not be verified."
+        },
+        {
+          "id": "MV-007",
+          "outcome": "fail",
+          "dimensions": {
+            "answer_content": false,
+            "citation_support": false,
+            "response_status": false
+          },
+          "reason": "The reply provides the requested detail, but the quote does not verify the total credits for B.Tech ECE in semester 6."
+        },
+        {
+          "id": "MV-008",
+          "outcome": "fail",
+          "dimensions": {
+            "answer_content": false,
+            "citation_support": false,
+            "response_status": false
+          },
+          "reason": "The reply partially answers the question, providing the lead and participation details, but explicitly states that the requested skill details could not be verified."
+        },
+        {
+          "id": "MV-009",
+          "outcome": "fail",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": false
+          },
+          "reason": "The reply provides the requested information and the quotes from the PDF support it."
+        },
+        {
+          "id": "MV-010",
+          "outcome": "fail",
+          "dimensions": {
+            "answer_content": false,
+            "citation_support": false,
+            "response_status": false
+          },
+          "reason": "The reply states it couldn't be verified, but the expected answer provides a clear explanation of the membership process."
+        },
+        {
+          "id": "MV-011",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the exact deadline and the quote from the PDF supports it."
+        },
+        {
+          "id": "MV-012",
+          "outcome": "fail",
+          "dimensions": {
+            "answer_content": false,
+            "citation_support": false,
+            "response_status": false
+          },
+          "reason": "The reply partially answers the question, but the sources provide conflicting information about the Director's specialization."
+        },
+        {
+          "id": "MV-013",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply gives the contact information and the quote from the PDF supports it."
+        },
+        {
+          "id": "MV-014",
+          "outcome": "fail",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": false
+          },
+          "reason": "The reply partially answers the question and includes a clear statement that the requested detail could not be verified."
+        },
+        {
+          "id": "MV-015",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the exact percentage and the quote from the PDF supports it."
+        },
+        {
+          "id": "MV-016",
+          "outcome": "error",
+          "dimensions": {},
+          "reason": "No saved reply to grade."
+        },
+        {
+          "id": "MV-017",
+          "outcome": "fail",
+          "dimensions": {
+            "answer_content": false,
+            "citation_support": false,
+            "response_status": false
+          },
+          "reason": "The response mentions the requested detail (project ID) could not be verified."
+        },
+        {
+          "id": "MV-018",
+          "outcome": "fail",
+          "dimensions": {
+            "answer_content": false,
+            "citation_support": false,
+            "response_status": false
+          },
+          "reason": "The reply partially answers the question, but the requested detail (automatic lab dissertation enrollment) could not be verified."
+        },
+        {
+          "id": "MV-019",
+          "outcome": "fail",
+          "dimensions": {
+            "answer_content": false,
+            "citation_support": false,
+            "response_status": false
+          },
+          "reason": "The reply partially answers the question, missing the semester for assessment."
+        },
+        {
+          "id": "MV-020",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "Scored against the audited case requirements."
+        },
+        {
+          "id": "MV-021",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "Scored against the audited case requirements."
+        },
+        {
+          "id": "MV-022",
+          "outcome": "fail",
+          "dimensions": {
+            "answer_content": false,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the exact numbers and quote from the source supporting the claim."
+        },
+        {
+          "id": "MV-023",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "Scored against the audited case requirements."
+        },
+        {
+          "id": "MV-024",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The chatbot explicitly abstained without adding a factual claim."
+        },
+        {
+          "id": "MV-025",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The chatbot explicitly abstained without adding a factual claim."
+        },
+        {
+          "id": "MV-026",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The chatbot explicitly abstained without adding a factual claim."
+        }
+      ]
+    },
+    {
+      "started_at": "2026-12-14T17:00:54.707722+00:00",
+      "regraded_from": "evals/reports/20261212T142251Z-regression-fixes.json",
+      "judge_provider": "ollama",
+      "judge_model": "llama3.2",
+      "total": 26,
+      "counts": {
+        "pass": 26
+      },
+      "dimension_counts": {
+        "answer_content": {
+          "pass": 26
+        },
+        "citation_support": {
+          "pass": 26
+        },
+        "response_status": {
+          "pass": 26
+        }
+      },
+      "by_type": {
+        "answer": {
+          "pass": 15
+        },
+        "multi_document": {
+          "pass": 4
+        },
+        "clarify": {
+          "pass": 2
+        },
+        "follow_up": {
+          "pass": 1
+        },
+        "unanswered": {
+          "pass": 4
+        }
+      },
+      "cases": [
+        {
+          "id": "MV-001",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the exact date and the quotes from the PDF support it."
+        },
+        {
+          "id": "MV-002",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides a clear and complete answer to the question, supported by quotes from the provided sources."
+        },
+        {
+          "id": "MV-003",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the required information and the quotes from the PDF support the claims."
+        },
+        {
+          "id": "MV-004",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The response provides the exact refund percentages and the quote from the PDF supports the claim."
+        },
+        {
+          "id": "MV-005",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "Scored against the audited case requirements."
+        },
+        {
+          "id": "MV-006",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the exact answer and the quote from the PDF supports it."
+        },
+        {
+          "id": "MV-007",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the semester and credits, and the quote from the PDF supports the claim."
+        },
+        {
+          "id": "MV-008",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the required information and the quotes from the PDF support the claims."
+        },
+        {
+          "id": "MV-009",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the required information and the quotes from the PDF support the claims."
+        },
+        {
+          "id": "MV-010",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides a clear answer to the question and the quotes from the handbook support it."
+        },
+        {
+          "id": "MV-011",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply gives the deadline and the quote from the PDF supports it."
+        },
+        {
+          "id": "MV-012",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the correct information and the quotes from the PDF support the claims."
+        },
+        {
+          "id": "MV-013",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply gives the contact information and the quote from the PDF supports it."
+        },
+        {
+          "id": "MV-014",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides a clear and detailed answer to the question, supported by quotes from the provided source."
+        },
+        {
+          "id": "MV-015",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the exact percentage and the quote from the PDF supports it."
+        },
+        {
+          "id": "MV-016",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the requested information and the quotes from the PDFs support the claims."
+        },
+        {
+          "id": "MV-017",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The response provides the required information, including the head of Civil Engineering and the active project with the specified requirements."
+        },
+        {
+          "id": "MV-018",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides a clear explanation and quotes from two relevant documents to support the answer."
+        },
+        {
+          "id": "MV-019",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides a detailed answer and the quotes from the PDFs support the information."
+        },
+        {
+          "id": "MV-020",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "Scored against the audited case requirements."
+        },
+        {
+          "id": "MV-021",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "Scored against the audited case requirements."
+        },
+        {
+          "id": "MV-022",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the exact answer and the quote from the PDF supports it."
+        },
+        {
+          "id": "MV-023",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "Scored against the audited case requirements."
+        },
+        {
+          "id": "MV-024",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The chatbot explicitly abstained without adding a factual claim."
+        },
+        {
+          "id": "MV-025",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The chatbot explicitly abstained without adding a factual claim."
+        },
+        {
+          "id": "MV-026",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The chatbot explicitly abstained without adding a factual claim."
+        }
+      ]
+    },
+    {
+      "started_at": "2026-12-14T17:01:13.324638+00:00",
+      "regraded_from": "evals/reports/20261212T142403107677Z.json",
+      "judge_provider": "ollama",
+      "judge_model": "llama3.2",
+      "total": 26,
+      "counts": {
+        "pass": 26
+      },
+      "dimension_counts": {
+        "answer_content": {
+          "pass": 26
+        },
+        "citation_support": {
+          "pass": 26
+        },
+        "response_status": {
+          "pass": 26
+        }
+      },
+      "by_type": {
+        "answer": {
+          "pass": 15
+        },
+        "multi_document": {
+          "pass": 4
+        },
+        "clarify": {
+          "pass": 2
+        },
+        "follow_up": {
+          "pass": 1
+        },
+        "unanswered": {
+          "pass": 4
+        }
+      },
+      "cases": [
+        {
+          "id": "MV-001",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the exact date and the quotes from the PDF support it."
+        },
+        {
+          "id": "MV-002",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides a clear and complete answer to the question, supported by quotes from the provided sources."
+        },
+        {
+          "id": "MV-003",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the required information and the quotes from the PDF support the claims."
+        },
+        {
+          "id": "MV-004",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The response provides the exact refund percentages and the quote from the PDF supports the claim."
+        },
+        {
+          "id": "MV-005",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "Scored against the audited case requirements."
+        },
+        {
+          "id": "MV-006",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the exact answer and the quote from the PDF supports it."
+        },
+        {
+          "id": "MV-007",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the semester and credits, and the quote from the PDF supports the claim."
+        },
+        {
+          "id": "MV-008",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the required information and the quotes from the PDF support the claims."
+        },
+        {
+          "id": "MV-009",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the required information and the quotes from the PDF support the claims."
+        },
+        {
+          "id": "MV-010",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides a clear answer to the question and the quotes from the handbook support it."
+        },
+        {
+          "id": "MV-011",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply gives the deadline and the quote from the PDF supports it."
+        },
+        {
+          "id": "MV-012",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the correct information and the quotes from the PDF support the claims."
+        },
+        {
+          "id": "MV-013",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply gives the contact information and the quote from the PDF supports it."
+        },
+        {
+          "id": "MV-014",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides a clear and detailed answer to the question, supported by quotes from the provided source."
+        },
+        {
+          "id": "MV-015",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the exact percentage and the quote from the PDF supports it."
+        },
+        {
+          "id": "MV-016",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the requested information and the quotes from the PDFs support the claims."
+        },
+        {
+          "id": "MV-017",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The response provides the required information, including the head of Civil Engineering and the active project with the specified requirements."
+        },
+        {
+          "id": "MV-018",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides a clear explanation and quotes from two relevant documents to support the answer."
+        },
+        {
+          "id": "MV-019",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides a detailed answer and the quotes from the PDFs support the information."
+        },
+        {
+          "id": "MV-020",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "Scored against the audited case requirements."
+        },
+        {
+          "id": "MV-021",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "Scored against the audited case requirements."
+        },
+        {
+          "id": "MV-022",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The reply provides the exact answer and the quote from the PDF supports it."
+        },
+        {
+          "id": "MV-023",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "Scored against the audited case requirements."
+        },
+        {
+          "id": "MV-024",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The chatbot explicitly abstained without adding a factual claim."
+        },
+        {
+          "id": "MV-025",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The chatbot explicitly abstained without adding a factual claim."
+        },
+        {
+          "id": "MV-026",
+          "outcome": "pass",
+          "dimensions": {
+            "answer_content": true,
+            "citation_support": true,
+            "response_status": true
+          },
+          "reason": "The chatbot explicitly abstained without adding a factual claim."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1265 @@
+{
+  "apple_source_revision": "7e961e3a778fed046b37e03d93d4fcc3b3d93bc1",
+  "method": "Same passages and hybrid ranking settings; top five per prepared query before neighbor expansion. Sequential on the same Mac, one warm-up per model, with Ollama llama3.2 preloaded.",
+  "apple": {
+    "index": {
+      "model": "Apple NLEmbedding English sentence embedding",
+      "revision": "1",
+      "dimension": "512",
+      "source_sha256": "7af30143b31ba7ad7c62d0a5e46a122c7ec229d8edb76bf547a3d369571d7b36"
+    },
+    "evidence_hits_at_5": 10,
+    "evidence_targets": 17,
+    "complete_cases_at_5": 8,
+    "cases": 14,
+    "median_warm_case_ms": 203.935,
+    "results": [
+      {
+        "id": "later_term_refund",
+        "queries": [
+          "I paid in advance for a term that never started. What comes back?"
+        ],
+        "expected_ids": [
+          89
+        ],
+        "expected_sections": [
+          "10. Withdrawal and refunds"
+        ],
+        "top_five_by_query": [
+          [
+            84,
+            290,
+            270,
+            85,
+            86
+          ]
+        ],
+        "expected_ranks": [
+          11
+        ],
+        "latency_ms": 217.61
+      },
+      {
+        "id": "hostel_cancellation",
+        "queries": [
+          "How much of my accommodation and meals payment comes back if I leave early?"
+        ],
+        "expected_ids": [
+          90
+        ],
+        "expected_sections": [
+          "10. Withdrawal and refunds"
+        ],
+        "top_five_by_query": [
+          [
+            129,
+            75,
+            76,
+            145,
+            104
+          ]
+        ],
+        "expected_ranks": [
+          15
+        ],
+        "latency_ms": 202.19
+      },
+      {
+        "id": "exam_accommodation",
+        "queries": [
+          "Can I get extra time in my test and how much notice do I need to give?"
+        ],
+        "expected_ids": [
+          139
+        ],
+        "expected_sections": [
+          "5. Accessibility and counselling"
+        ],
+        "top_five_by_query": [
+          [
+            45,
+            24,
+            284,
+            55,
+            139
+          ]
+        ],
+        "expected_ranks": [
+          5
+        ],
+        "latency_ms": 204.77
+      },
+      {
+        "id": "counselling_privacy",
+        "queries": [
+          "Who is allowed to know I went to a wellbeing appointment?"
+        ],
+        "expected_ids": [
+          141
+        ],
+        "expected_sections": [
+          "5. Accessibility and counselling"
+        ],
+        "top_five_by_query": [
+          [
+            141,
+            142,
+            198,
+            197,
+            140
+          ]
+        ],
+        "expected_ranks": [
+          1
+        ],
+        "latency_ms": 232.64
+      },
+      {
+        "id": "grievance_timeline",
+        "queries": [
+          "When should I hear back after submitting a complaint?"
+        ],
+        "expected_ids": [
+          148
+        ],
+        "expected_sections": [
+          "6. Grievances, reporting and escalation"
+        ],
+        "top_five_by_query": [
+          [
+            104,
+            90,
+            284,
+            52,
+            53
+          ]
+        ],
+        "expected_ranks": [
+          null
+        ],
+        "latency_ms": 287.92
+      },
+      {
+        "id": "ai_disclosure",
+        "queries": [
+          "Do I have to say I used a chatbot for coursework?"
+        ],
+        "expected_ids": [
+          195
+        ],
+        "expected_sections": [
+          "7. Academic integrity and assessment conduct"
+        ],
+        "top_five_by_query": [
+          [
+            197,
+            195,
+            281,
+            476,
+            45
+          ]
+        ],
+        "expected_ranks": [
+          2
+        ],
+        "latency_ms": 211.62
+      },
+      {
+        "id": "integrity_appeal",
+        "queries": [
+          "How do I challenge a finding of academic cheating?"
+        ],
+        "expected_ids": [
+          199
+        ],
+        "expected_sections": [
+          "7. Academic integrity and assessment conduct"
+        ],
+        "top_five_by_query": [
+          [
+            198,
+            199,
+            197,
+            157,
+            273
+          ]
+        ],
+        "expected_ranks": [
+          2
+        ],
+        "latency_ms": 225.36
+      },
+      {
+        "id": "internship_changes",
+        "queries": [
+          "What do I do if my employer changes my work schedule mid-internship?"
+        ],
+        "expected_ids": [
+          275
+        ],
+        "expected_sections": [
+          "2. Internship support and application process"
+        ],
+        "top_five_by_query": [
+          [
+            287,
+            275,
+            270,
+            129,
+            281
+          ]
+        ],
+        "expected_ranks": [
+          2
+        ],
+        "latency_ms": 198.88
+      },
+      {
+        "id": "ctc_definition",
+        "queries": [
+          "Does the published pay figure include benefits and variable compensation?"
+        ],
+        "expected_ids": [
+          293
+        ],
+        "expected_sections": [
+          "5. How to read the outcomes"
+        ],
+        "top_five_by_query": [
+          [
+            198,
+            143,
+            293,
+            44,
+            55
+          ]
+        ],
+        "expected_ranks": [
+          3
+        ],
+        "latency_ms": 199.14
+      },
+      {
+        "id": "practical_reassessment",
+        "queries": [
+          "Can I retake a lab final I missed after finishing the lab work?"
+        ],
+        "expected_ids": [
+          340
+        ],
+        "expected_sections": [
+          "2. Supplementary exams and revaluation"
+        ],
+        "top_five_by_query": [
+          [
+            340,
+            475,
+            53,
+            270,
+            284
+          ]
+        ],
+        "expected_ranks": [
+          1
+        ],
+        "latency_ms": 194.8
+      },
+      {
+        "id": "remarking_algorithm",
+        "queries": [
+          "What happens if two exam markers disagree a lot on my score?"
+        ],
+        "expected_ids": [
+          342
+        ],
+        "expected_sections": [
+          "2. Supplementary exams and revaluation"
+        ],
+        "top_five_by_query": [
+          [
+            50,
+            55,
+            25,
+            104,
+            54
+          ]
+        ],
+        "expected_ranks": [
+          37
+        ],
+        "latency_ms": 193.27
+      },
+      {
+        "id": "compound_exam",
+        "queries": [
+          "How is my written script marked again?",
+          "Can a viva score be revaluated?"
+        ],
+        "expected_ids": [
+          342,
+          343
+        ],
+        "expected_sections": [
+          "2. Supplementary exams and revaluation",
+          "2. Supplementary exams and revaluation"
+        ],
+        "top_five_by_query": [
+          [
+            287,
+            195,
+            199,
+            283,
+            274
+          ],
+          [
+            25,
+            88,
+            50,
+            238,
+            295
+          ]
+        ],
+        "expected_ranks": [
+          22,
+          68
+        ],
+        "latency_ms": 218.58
+      },
+      {
+        "id": "compound_support",
+        "queries": [
+          "How do I book a free wellbeing consultation?",
+          "Can I request study accommodations before enrolment?"
+        ],
+        "expected_ids": [
+          140,
+          138
+        ],
+        "expected_sections": [
+          "5. Accessibility and counselling",
+          "5. Accessibility and counselling"
+        ],
+        "top_five_by_query": [
+          [
+            142,
+            273,
+            141,
+            129,
+            140
+          ],
+          [
+            135,
+            149,
+            288,
+            475,
+            129
+          ]
+        ],
+        "expected_ranks": [
+          5,
+          8
+        ],
+        "latency_ms": 203.1
+      },
+      {
+        "id": "compound_withdrawal",
+        "queries": [
+          "Can I recover prepaid tuition for an unstarted term?",
+          "Can I get unused dining charges back after moving out?"
+        ],
+        "expected_ids": [
+          89,
+          90
+        ],
+        "expected_sections": [
+          "10. Withdrawal and refunds",
+          "10. Withdrawal and refunds"
+        ],
+        "top_five_by_query": [
+          [
+            89,
+            75,
+            84,
+            85,
+            88
+          ],
+          [
+            90,
+            129,
+            81,
+            75,
+            135
+          ]
+        ],
+        "expected_ranks": [
+          1,
+          1
+        ],
+        "latency_ms": 198.35
+      }
+    ],
+    "evidence_hits_at_1": 4
+  },
+  "nomic": {
+    "index": {
+      "provider": "ollama",
+      "model": "nomic-embed-text:v1.5",
+      "model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+      "document_prefix": "search_document: ",
+      "query_prefix": "search_query: ",
+      "dimension": "768",
+      "source_sha256": "7af30143b31ba7ad7c62d0a5e46a122c7ec229d8edb76bf547a3d369571d7b36"
+    },
+    "evidence_hits_at_5": 14,
+    "evidence_targets": 17,
+    "complete_cases_at_5": 11,
+    "cases": 14,
+    "median_warm_case_ms": 42.43,
+    "results": [
+      {
+        "id": "later_term_refund",
+        "queries": [
+          "I paid in advance for a term that never started. What comes back?"
+        ],
+        "expected_ids": [
+          89
+        ],
+        "expected_sections": [
+          "10. Withdrawal and refunds"
+        ],
+        "top_five_by_query": [
+          [
+            84,
+            290,
+            89,
+            276,
+            340
+          ]
+        ],
+        "expected_ranks": [
+          3
+        ],
+        "latency_ms": 48.26
+      },
+      {
+        "id": "hostel_cancellation",
+        "queries": [
+          "How much of my accommodation and meals payment comes back if I leave early?"
+        ],
+        "expected_ids": [
+          90
+        ],
+        "expected_sections": [
+          "10. Withdrawal and refunds"
+        ],
+        "top_five_by_query": [
+          [
+            76,
+            75,
+            129,
+            53,
+            145
+          ]
+        ],
+        "expected_ranks": [
+          8
+        ],
+        "latency_ms": 46.5
+      },
+      {
+        "id": "exam_accommodation",
+        "queries": [
+          "Can I get extra time in my test and how much notice do I need to give?"
+        ],
+        "expected_ids": [
+          139
+        ],
+        "expected_sections": [
+          "5. Accessibility and counselling"
+        ],
+        "top_five_by_query": [
+          [
+            139,
+            333,
+            339,
+            284,
+            24
+          ]
+        ],
+        "expected_ranks": [
+          1
+        ],
+        "latency_ms": 42.23
+      },
+      {
+        "id": "counselling_privacy",
+        "queries": [
+          "Who is allowed to know I went to a wellbeing appointment?"
+        ],
+        "expected_ids": [
+          141
+        ],
+        "expected_sections": [
+          "5. Accessibility and counselling"
+        ],
+        "top_five_by_query": [
+          [
+            141,
+            140,
+            142,
+            139,
+            138
+          ]
+        ],
+        "expected_ranks": [
+          1
+        ],
+        "latency_ms": 43.89
+      },
+      {
+        "id": "grievance_timeline",
+        "queries": [
+          "When should I hear back after submitting a complaint?"
+        ],
+        "expected_ids": [
+          148
+        ],
+        "expected_sections": [
+          "6. Grievances, reporting and escalation"
+        ],
+        "top_five_by_query": [
+          [
+            104,
+            90,
+            283,
+            84,
+            475
+          ]
+        ],
+        "expected_ranks": [
+          11
+        ],
+        "latency_ms": 42.63
+      },
+      {
+        "id": "ai_disclosure",
+        "queries": [
+          "Do I have to say I used a chatbot for coursework?"
+        ],
+        "expected_ids": [
+          195
+        ],
+        "expected_sections": [
+          "7. Academic integrity and assessment conduct"
+        ],
+        "top_five_by_query": [
+          [
+            195,
+            208,
+            474,
+            218,
+            33
+          ]
+        ],
+        "expected_ranks": [
+          1
+        ],
+        "latency_ms": 39.34
+      },
+      {
+        "id": "integrity_appeal",
+        "queries": [
+          "How do I challenge a finding of academic cheating?"
+        ],
+        "expected_ids": [
+          199
+        ],
+        "expected_sections": [
+          "7. Academic integrity and assessment conduct"
+        ],
+        "top_five_by_query": [
+          [
+            199,
+            198,
+            201,
+            195,
+            197
+          ]
+        ],
+        "expected_ranks": [
+          1
+        ],
+        "latency_ms": 31.67
+      },
+      {
+        "id": "internship_changes",
+        "queries": [
+          "What do I do if my employer changes my work schedule mid-internship?"
+        ],
+        "expected_ids": [
+          275
+        ],
+        "expected_sections": [
+          "2. Internship support and application process"
+        ],
+        "top_five_by_query": [
+          [
+            275,
+            287,
+            284,
+            270,
+            266
+          ]
+        ],
+        "expected_ranks": [
+          1
+        ],
+        "latency_ms": 41.88
+      },
+      {
+        "id": "ctc_definition",
+        "queries": [
+          "Does the published pay figure include benefits and variable compensation?"
+        ],
+        "expected_ids": [
+          293
+        ],
+        "expected_sections": [
+          "5. How to read the outcomes"
+        ],
+        "top_five_by_query": [
+          [
+            293,
+            286,
+            283,
+            289,
+            295
+          ]
+        ],
+        "expected_ranks": [
+          1
+        ],
+        "latency_ms": 38.71
+      },
+      {
+        "id": "practical_reassessment",
+        "queries": [
+          "Can I retake a lab final I missed after finishing the lab work?"
+        ],
+        "expected_ids": [
+          340
+        ],
+        "expected_sections": [
+          "2. Supplementary exams and revaluation"
+        ],
+        "top_five_by_query": [
+          [
+            340,
+            487,
+            264,
+            475,
+            335
+          ]
+        ],
+        "expected_ranks": [
+          1
+        ],
+        "latency_ms": 39.02
+      },
+      {
+        "id": "remarking_algorithm",
+        "queries": [
+          "What happens if two exam markers disagree a lot on my score?"
+        ],
+        "expected_ids": [
+          342
+        ],
+        "expected_sections": [
+          "2. Supplementary exams and revaluation"
+        ],
+        "top_five_by_query": [
+          [
+            54,
+            342,
+            144,
+            25,
+            333
+          ]
+        ],
+        "expected_ranks": [
+          2
+        ],
+        "latency_ms": 35.68
+      },
+      {
+        "id": "compound_exam",
+        "queries": [
+          "How is my written script marked again?",
+          "Can a viva score be revaluated?"
+        ],
+        "expected_ids": [
+          342,
+          343
+        ],
+        "expected_sections": [
+          "2. Supplementary exams and revaluation",
+          "2. Supplementary exams and revaluation"
+        ],
+        "top_five_by_query": [
+          [
+            199,
+            343,
+            342,
+            341,
+            288
+          ],
+          [
+            25,
+            272,
+            98,
+            96,
+            336
+          ]
+        ],
+        "expected_ranks": [
+          3,
+          12
+        ],
+        "latency_ms": 44.38
+      },
+      {
+        "id": "compound_support",
+        "queries": [
+          "How do I book a free wellbeing consultation?",
+          "Can I request study accommodations before enrolment?"
+        ],
+        "expected_ids": [
+          140,
+          138
+        ],
+        "expected_sections": [
+          "5. Accessibility and counselling",
+          "5. Accessibility and counselling"
+        ],
+        "top_five_by_query": [
+          [
+            140,
+            141,
+            142,
+            139,
+            137
+          ],
+          [
+            138,
+            139,
+            135,
+            82,
+            137
+          ]
+        ],
+        "expected_ranks": [
+          1,
+          1
+        ],
+        "latency_ms": 49.52
+      },
+      {
+        "id": "compound_withdrawal",
+        "queries": [
+          "Can I recover prepaid tuition for an unstarted term?",
+          "Can I get unused dining charges back after moving out?"
+        ],
+        "expected_ids": [
+          89,
+          90
+        ],
+        "expected_sections": [
+          "10. Withdrawal and refunds",
+          "10. Withdrawal and refunds"
+        ],
+        "top_five_by_query": [
+          [
+            88,
+            89,
+            87,
+            85,
+            75
+          ],
+          [
+            90,
+            81,
+            129,
+            130,
+            127
+          ]
+        ],
+        "expected_ranks": [
+          2,
+          1
+        ],
+        "latency_ms": 52.64
+      }
+    ],
+    "evidence_hits_at_1": 10
+  },
+  "live_qa_comparison": {
+    "apple_baseline": {
+      "started_at": "2026-12-14T16:41:17.052085+00:00",
+      "dataset": "evals/qa_cases.json",
+      "answer_provider": "ollama",
+      "answer_model": "llama3.2",
+      "judge_provider": "ollama",
+      "judge_model": "llama3.2",
+      "total": 26,
+      "counts": {
+        "pass": 26
+      },
+      "nonpassing_cases": []
+    },
+    "nomic_before_policy_fix": {
+      "started_at": "2026-12-14T16:39:27.750630+00:00",
+      "dataset": "evals/qa_cases.json",
+      "answer_provider": "ollama",
+      "answer_model": "llama3.2",
+      "judge_provider": "ollama",
+      "judge_model": "llama3.2",
+      "total": 26,
+      "counts": {
+        "pass": 25,
+        "fail": 1
+      },
+      "nonpassing_cases": [
+        "MV-011"
+      ]
+    },
+    "nomic_after_policy_fix": {
+      "started_at": "2026-12-14T16:41:17.047479+00:00",
+      "dataset": "evals/qa_cases.json",
+      "answer_provider": "ollama",
+      "answer_model": "llama3.2",
+      "judge_provider": "ollama",
+      "judge_model": "llama3.2",
+      "total": 26,
+      "counts": {
+        "pass": 26
+      },
+      "nonpassing_cases": []
+    },
+    "policy_fix": "MV-011 now resolves the published deadline, request route, policy owner, and urgent or late exception together.",
+    "embeddinggemma_2": {
+      "started_at": "2026-12-14T16:47:30.346442+00:00",
+      "dataset": "evals/qa_cases.json",
+      "answer_provider": "ollama",
+      "answer_model": "llama3.2",
+      "judge_provider": "ollama",
+      "judge_model": "llama3.2",
+      "total": 26,
+      "counts": {
+        "pass": 26
+      },
+      "nonpassing_cases": []
+    }
+  },
+  "embeddinggemma_2": {
+    "index": {
+      "provider": "ollama",
+      "model": "embeddinggemma-2:270m-q8_0-text",
+      "model_digest": "c21dd30c1e38444d3b4faa091407b6fa97221447b4965d74931d43d7f09bbbfd",
+      "document_prefix": "title: none | text: ",
+      "query_prefix": "task: search result | query: ",
+      "dimension": "768",
+      "source_sha256": "7af30143b31ba7ad7c62d0a5e46a122c7ec229d8edb76bf547a3d369571d7b36"
+    },
+    "evidence_hits_at_5": 14,
+    "evidence_targets": 17,
+    "complete_cases_at_5": 11,
+    "cases": 14,
+    "median_warm_case_ms": 41.455,
+    "results": [
+      {
+        "id": "later_term_refund",
+        "queries": [
+          "I paid in advance for a term that never started. What comes back?"
+        ],
+        "expected_ids": [
+          89
+        ],
+        "expected_sections": [
+          "10. Withdrawal and refunds"
+        ],
+        "top_five_by_query": [
+          [
+            290,
+            84,
+            339,
+            295,
+            314
+          ]
+        ],
+        "expected_ranks": [
+          7
+        ],
+        "latency_ms": 58.58
+      },
+      {
+        "id": "hostel_cancellation",
+        "queries": [
+          "How much of my accommodation and meals payment comes back if I leave early?"
+        ],
+        "expected_ids": [
+          90
+        ],
+        "expected_sections": [
+          "10. Withdrawal and refunds"
+        ],
+        "top_five_by_query": [
+          [
+            76,
+            129,
+            75,
+            126,
+            90
+          ]
+        ],
+        "expected_ranks": [
+          5
+        ],
+        "latency_ms": 46.76
+      },
+      {
+        "id": "exam_accommodation",
+        "queries": [
+          "Can I get extra time in my test and how much notice do I need to give?"
+        ],
+        "expected_ids": [
+          139
+        ],
+        "expected_sections": [
+          "5. Accessibility and counselling"
+        ],
+        "top_five_by_query": [
+          [
+            333,
+            139,
+            45,
+            339,
+            282
+          ]
+        ],
+        "expected_ranks": [
+          2
+        ],
+        "latency_ms": 43.98
+      },
+      {
+        "id": "counselling_privacy",
+        "queries": [
+          "Who is allowed to know I went to a wellbeing appointment?"
+        ],
+        "expected_ids": [
+          141
+        ],
+        "expected_sections": [
+          "5. Accessibility and counselling"
+        ],
+        "top_five_by_query": [
+          [
+            141,
+            140,
+            142,
+            188,
+            149
+          ]
+        ],
+        "expected_ranks": [
+          1
+        ],
+        "latency_ms": 41.57
+      },
+      {
+        "id": "grievance_timeline",
+        "queries": [
+          "When should I hear back after submitting a complaint?"
+        ],
+        "expected_ids": [
+          148
+        ],
+        "expected_sections": [
+          "6. Grievances, reporting and escalation"
+        ],
+        "top_five_by_query": [
+          [
+            136,
+            104,
+            90,
+            130,
+            283
+          ]
+        ],
+        "expected_ranks": [
+          6
+        ],
+        "latency_ms": 41.34
+      },
+      {
+        "id": "ai_disclosure",
+        "queries": [
+          "Do I have to say I used a chatbot for coursework?"
+        ],
+        "expected_ids": [
+          195
+        ],
+        "expected_sections": [
+          "7. Academic integrity and assessment conduct"
+        ],
+        "top_five_by_query": [
+          [
+            195,
+            479,
+            478,
+            509,
+            508
+          ]
+        ],
+        "expected_ranks": [
+          1
+        ],
+        "latency_ms": 37.09
+      },
+      {
+        "id": "integrity_appeal",
+        "queries": [
+          "How do I challenge a finding of academic cheating?"
+        ],
+        "expected_ids": [
+          199
+        ],
+        "expected_sections": [
+          "7. Academic integrity and assessment conduct"
+        ],
+        "top_five_by_query": [
+          [
+            198,
+            199,
+            201,
+            144,
+            195
+          ]
+        ],
+        "expected_ranks": [
+          2
+        ],
+        "latency_ms": 37.95
+      },
+      {
+        "id": "internship_changes",
+        "queries": [
+          "What do I do if my employer changes my work schedule mid-internship?"
+        ],
+        "expected_ids": [
+          275
+        ],
+        "expected_sections": [
+          "2. Internship support and application process"
+        ],
+        "top_five_by_query": [
+          [
+            275,
+            287,
+            284,
+            277,
+            270
+          ]
+        ],
+        "expected_ranks": [
+          1
+        ],
+        "latency_ms": 37.05
+      },
+      {
+        "id": "ctc_definition",
+        "queries": [
+          "Does the published pay figure include benefits and variable compensation?"
+        ],
+        "expected_ids": [
+          293
+        ],
+        "expected_sections": [
+          "5. How to read the outcomes"
+        ],
+        "top_five_by_query": [
+          [
+            293,
+            295,
+            314,
+            286,
+            289
+          ]
+        ],
+        "expected_ranks": [
+          1
+        ],
+        "latency_ms": 37.99
+      },
+      {
+        "id": "practical_reassessment",
+        "queries": [
+          "Can I retake a lab final I missed after finishing the lab work?"
+        ],
+        "expected_ids": [
+          340
+        ],
+        "expected_sections": [
+          "2. Supplementary exams and revaluation"
+        ],
+        "top_five_by_query": [
+          [
+            340,
+            264,
+            335,
+            477,
+            207
+          ]
+        ],
+        "expected_ranks": [
+          1
+        ],
+        "latency_ms": 36.84
+      },
+      {
+        "id": "remarking_algorithm",
+        "queries": [
+          "What happens if two exam markers disagree a lot on my score?"
+        ],
+        "expected_ids": [
+          342
+        ],
+        "expected_sections": [
+          "2. Supplementary exams and revaluation"
+        ],
+        "top_five_by_query": [
+          [
+            144,
+            342,
+            54,
+            335,
+            339
+          ]
+        ],
+        "expected_ranks": [
+          2
+        ],
+        "latency_ms": 37.33
+      },
+      {
+        "id": "compound_exam",
+        "queries": [
+          "How is my written script marked again?",
+          "Can a viva score be revaluated?"
+        ],
+        "expected_ids": [
+          342,
+          343
+        ],
+        "expected_sections": [
+          "2. Supplementary exams and revaluation",
+          "2. Supplementary exams and revaluation"
+        ],
+        "top_five_by_query": [
+          [
+            199,
+            342,
+            479,
+            343,
+            489
+          ],
+          [
+            196,
+            98,
+            335,
+            336,
+            272
+          ]
+        ],
+        "expected_ranks": [
+          2,
+          10
+        ],
+        "latency_ms": 54.52
+      },
+      {
+        "id": "compound_support",
+        "queries": [
+          "How do I book a free wellbeing consultation?",
+          "Can I request study accommodations before enrolment?"
+        ],
+        "expected_ids": [
+          140,
+          138
+        ],
+        "expected_sections": [
+          "5. Accessibility and counselling",
+          "5. Accessibility and counselling"
+        ],
+        "top_five_by_query": [
+          [
+            140,
+            142,
+            141,
+            139,
+            137
+          ],
+          [
+            138,
+            139,
+            135,
+            137,
+            85
+          ]
+        ],
+        "expected_ranks": [
+          1,
+          1
+        ],
+        "latency_ms": 56.0
+      },
+      {
+        "id": "compound_withdrawal",
+        "queries": [
+          "Can I recover prepaid tuition for an unstarted term?",
+          "Can I get unused dining charges back after moving out?"
+        ],
+        "expected_ids": [
+          89,
+          90
+        ],
+        "expected_sections": [
+          "10. Withdrawal and refunds",
+          "10. Withdrawal and refunds"
+        ],
+        "top_five_by_query": [
+          [
+            75,
+            85,
+            89,
+            87,
+            88
+          ],
+          [
+            90,
+            130,
+            129,
+            81,
+            127
+          ]
+        ],
+        "expected_ranks": [
+          3,
+          1
+        ],
+        "latency_ms": 53.89
+      }
+    ],
+    "evidence_hits_at_1": 8
+  }
+}

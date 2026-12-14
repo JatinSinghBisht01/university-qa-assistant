@@ -26,11 +26,22 @@ The score measures the chatbot and in-app grading together. Read the
 [case findings](#ui-evaluation-findings) for the expected answers and
 observed replies.
 
+The [Codex Evidence Pack](codex_evidence_pack.md) maps the project’s
+development stages, model settings, and verification to the contest rubric.
+
+The [embedding migration comparison](#embedding-migration-comparison) compares
+Apple, Ollama Nomic, and an EmbeddingGemma 2 candidate on the handbook corpus.
+
+The [system benchmark](#system-benchmark-against-the-initial-responses) compares
+the current chatbot with its earliest saved replies under the same evaluator.
+
 ## Quickstart
 
-Run these commands from the repository root. You'll need uv, Python 3.12 or
-later, and macOS with Swift for the Apple Natural Language embedding helper.
-The checkout includes the published handbook index.
+Run these commands from the repository root. You’ll need uv, Python 3.12 or
+later, and Ollama for handbook embeddings. The checkout includes the published
+handbook index. The embedding path uses HTTP and no longer requires Swift. The older
+`v0.1.0` release still uses Apple embeddings. The Nomic build has been
+verified on macOS. A clean Linux smoke test remains pending.
 
 1. Install the locked Python dependencies.
 
@@ -38,9 +49,10 @@ The checkout includes the published handbook index.
    uv sync --locked
    ```
 
-2. For the default local setup, start Ollama and download the chat model.
+2. Start Ollama and download the embedding model and default chat model.
 
    ```bash
+   ollama pull nomic-embed-text:v1.5
    ollama pull llama3.2
    ```
 
@@ -98,6 +110,20 @@ Set `MERIDIAN_QA_API_URL` when Streamlit should use an API address other than
 `http://127.0.0.1:8000`. See the [environment template](config/.env.example)
 for available settings.
 
+### Handbook embeddings
+
+`EMBEDDING_MODEL` defaults to `nomic-embed-text:v1.5`.
+`EMBEDDING_BASE_URL` defaults to `http://127.0.0.1:11434`.
+Set the same values when building, publishing, and serving an index. The
+embedding settings are independent of the answer and judge settings.
+Nomic uses `search_document: ` for passages and `search_query: ` for queries.
+Prefixes are applied only to inputs sent for embedding. The index stores the
+provider, model tag and digest, both prefixes, and vector dimension so ranked
+search can detect a mismatch. An embedding model change requires a rebuild
+and publication. Exact handbook lookups read passage records directly.
+The adapter also supports EmbeddingGemma 2’s retrieval prefixes for isolated
+comparison runs.
+
 ### Chat providers
 
 Ollama is the default. Set `LLM_PROVIDER` and `LLM_MODEL` for answers.
@@ -131,11 +157,11 @@ src/meridian_qa/
   api/                  ASGI entry point and HTTP routes
   qa/                   Intent, evidence selection, and answer and grading workflows
   llm/                  Structured chat client and provider adapters
-  retrieval/            SQLite handbook records and hybrid ranking
+  retrieval/            SQLite records, hybrid ranking, and shared Ollama embedding client
   memory/               Exchange handling and SQLite storage
   guardrails.py         Citation validation and answer coverage
   config.py             Repository and runtime paths
-  resources/            Swift embedding helper and vocabulary
+  resources/            Domain vocabulary
   index/                Published handbook index and local exchange database
 ui/
   streamlit_app.py      Chat, citations, and evaluation controls
@@ -149,10 +175,11 @@ tests/                  Automated regression tests
 evals/
   qa_cases.json         Reference questions, answers, and citations
   run.py                Fresh evaluation and saved-reply replay
+  embedding_retrieval.py  Ranked evidence comparison on a fixed handbook snapshot
   ui/                   Playwright scenarios, runner, and Word report generator
-  reports/              Evaluation results and reviewed UI baseline
+  reports/              Batch comparisons, embedding benchmarks, and browser evidence
 config/
-  .env.example          Example API, answer model, and judge settings
+  .env.example          Example API, embedding, answer, and judge settings
 ```
 
 ## Architecture
@@ -165,6 +192,7 @@ flowchart TD
     API["Starlette API"]
     QA["QA workflow"]
     RET["Handbook retrieval"]
+    EMB["Ollama embeddings"]
     LLM["Structured chat client"]
     EX[("SQLite exchanges")]
     IDX[("Published SQLite handbook index")]
@@ -181,6 +209,8 @@ flowchart TD
     QA -->|Exact records or ranked search| RET
     QA -->|Rewrite or draft when needed| LLM
     RET --> IDX
+    RET -->|Embed query| EMB
+    BUILD -->|Embed passages| EMB
     PDF --> BUILD
     BUILD -->|Explicit publish| IDX
     JUDGE -->|Semantic grading when needed| LLM
@@ -261,6 +291,8 @@ mindmap
 uv run --locked python -m unittest discover -s tests
 ```
 
+The latest unit and integration test run passed 47/47.
+
 ### Batch evaluation
 
 Run the reference cases using the configured answer and judge providers.
@@ -278,6 +310,18 @@ uv run --locked -m evals.run --from-report evals/reports/REPORT.json
 
 Replay reports cases with missing saved answers or changed question
 histories as errors.
+
+### System benchmark against the initial responses
+
+The current system passed **26/26**, compared with **4/26** for the initial
+saved replies (15.4% → 100%). Both sets used the same 26 questions, reference
+answers, and `llama3.2` judge. The regrade preserves the initial responses
+and citations. The comparison measures the combined system changes.
+
+The [sequential comparison](evals/reports/system-benchmark.md#sequential-evaluation-runs)
+shows that both post-fix batches already passed 26/26. The Nomic migration
+retained that score. See the [system benchmark report](evals/reports/system-benchmark.md)
+for the case examples, raw results, and reproduction commands.
 
 ### Browser evaluation and screenshot report
 
@@ -326,6 +370,10 @@ and the runner does not save browser login state.
 
 ### UI evaluation findings
 
+The [Nomic browser retest](evals/reports/ui-nomic-retest.md) repeated the
+36 scenarios and matched the archived score of 34/36. REL-02 and REL-03
+remained the only failures.
+
 The [reviewed Word report](evals/reports/ui-evaluation.docx) records the
 Chromium run from 13 December 2026 (IST). It contains the questions,
 expected answers, actual replies, grades, and 72 screenshots. The run
@@ -352,18 +400,79 @@ and raw screenshots stay in the ignored artifacts directory.
 
 ## Build and publish the index
 
-From the project root:
+When the PDFs change, refresh the extracted corpus with
+`uv run --locked offline/scripts/extract_handbooks.py`. To regenerate
+embeddings from the existing extraction, start Ollama with the configured
+embedding model installed and run these commands from the project root.
 
 ```bash
-uv run --locked offline/scripts/extract_handbooks.py
 uv run --locked -m offline.scripts.build_index
 uv run --locked -m offline.scripts.build_index --publish
 ```
 
 The build writes `offline/index/handbooks.sqlite3`. Publish validates and
-copies it to `src/meridian_qa/index/handbooks.sqlite3`. Restart the API after publishing
-because each worker caches the index. Batch evaluation uses the same published
-index as the API. Publishing only replaces the handbook index.
+copies it to `src/meridian_qa/index/handbooks.sqlite3`. Restart the API after
+publishing because each worker caches the index. Batch evaluation uses the
+same published index as the API. Saved exchanges stay in their own SQLite
+database. Use `--output PATH` to build a candidate separately without replacing
+either repository index.
+
+### Embedding migration comparison
+
+The same 14 retrieval cases, 17 evidence targets, 517 passage records, and
+hybrid ranking settings were used for all three models. The benchmark checks
+each prepared query’s top five before adjacent-passage expansion. A compound
+case counts as complete when each of its parts retrieves its expected passage.
+The benchmark bypasses intent classification and answer generation.
+
+| Metric | Apple NLEmbedding | Ollama Nomic v1.5 | EmbeddingGemma 2 270M Q8 |
+| --- | ---: | ---: | ---: |
+| Expected evidence at rank one | 4/17 | 10/17 | 8/17 |
+| Expected evidence in the top five | 10/17 | 14/17 | 14/17 |
+| Cases with every target in the top five | 8/14 | 11/14 | 11/14 |
+| Median warm retrieval time per case on the same Mac | 203.94 ms | 42.43 ms | 41.46 ms |
+
+Both Ollama models returned four more top-five targets than Apple. EmbeddingGemma
+found the hostel cancellation passage at rank five (Nomic ranked it eighth).
+Nomic found the prepaid later-semester tuition passage at rank three
+(EmbeddingGemma ranked it seventh). Both missed the top-five cutoff for the
+ordinary grievance response timeline and the viva revaluation exception.
+
+Each model ran sequentially with one warm-up and Ollama `llama3.2` preloaded.
+The timings include the original Swift subprocess or the new Ollama requests.
+The roughly 1 ms gap between the Ollama models is from one measured pass.
+
+In a separate live answer and grading comparison with Ollama `llama3.2` for
+both roles, Apple passed 26/26 and the first Nomic run passed 25/26.
+Nomic’s reply to `MV-011` omitted how to request exam accommodations and
+the exception for late or urgent requests. The final Nomic run passed 26/26
+after linking the policy deadline, channel, and exception in the answer path.
+This fix is outside the ranked retrieval benchmark. EmbeddingGemma also
+passed 26/26 with the same policy fix and the same answer and judge model.
+
+Nomic remains the published default. It matched EmbeddingGemma on top-five
+coverage and the QA suite, and ranked two more targets first in this sample.
+
+[Per-case results](evals/reports/embedding-migration.json) include model
+identities and passage ranks. To rerun Nomic on a staged or published index:
+
+```bash
+uv run --locked -m evals.embedding_retrieval --index offline/index/handbooks.sqlite3
+```
+
+To reproduce the isolated EmbeddingGemma candidate without publishing it:
+
+```bash
+ollama pull embeddinggemma-2:270m-q8_0-text
+EMBEDDING_MODEL=embeddinggemma-2:270m-q8_0-text \
+  uv run --locked -m offline.scripts.build_index --output /tmp/handbooks-gemma.sqlite3
+EMBEDDING_MODEL=embeddinggemma-2:270m-q8_0-text \
+  uv run --locked -m evals.embedding_retrieval --index /tmp/handbooks-gemma.sqlite3
+```
+
+To reproduce Apple, copy the benchmark module into a checkout of the source
+revision identified in the report and run it with that checkout’s original
+published index and macOS Swift.
 
 ## Database schema and lookup design
 
@@ -392,20 +501,21 @@ erDiagram
         TEXT text "Indexed from passages.text"
     }
     METADATA {
-        TEXT key PK
+        TEXT key PK "Model identity, prefixes, dimension, or source checksum"
         TEXT value
     }
 ```
 
 The FTS5 link uses `content='passages'` and `content_rowid='id'`. Each
-passage has one logical FTS5 document after the offline rebuild. SQLite
-implements this link through its external-content configuration.
+passage has one logical FTS5 document after the offline rebuild through
+SQLite’s external-content configuration. Document and query prefixes are
+used only for vectors. Passage text and its PDF citation metadata are preserved.
 
 | Table | Columns and purpose |
 |---|---|
 | `passages` | `id` is the integer primary key. `file`, `page`, `academic_year`, `section`, and `subsection` locate the evidence. `kind` distinguishes text from table rows. `text` stores the excerpt and heading context. `vector` stores the normalized embedding as a float32 BLOB. |
 | `keywords` | FTS5 indexes passage `text`. Its `rowid` matches `passages.id`, with `passages` as the external content table. |
-| `metadata` | `key` is the primary key and `value` stores the embedding model, revision, vector dimension, or extracted-source checksum. |
+| `metadata` | `key` is the primary key and `value` stores the embedding provider, model tag, model digest, document and query prefixes, vector dimension, or extracted-source checksum. |
 
 Saved API exchanges live in a separate SQLite database,
 `src/meridian_qa/index/qa_exchanges.sqlite3`. Its `exchanges` table stores
@@ -510,7 +620,7 @@ citations.
 |---|---|---|
 | Admissions and finance | Programme → admission offering, seats and focus, tuition. Degree → calendar, application, documents and acceptance. Award → eligibility, award amount and renewal. Residence and withdrawal → housing fees and refund rules. | Programme code and award ID select exact records. Application, housing and refund questions can collect linked policy passages. |
 | Academic programmes | Programme → curriculum → semester → courses and credits. Examination rule → eligibility, scrutiny and revaluation; campus grievance guidance → examination procedure. | Programme code and semester select curriculum rows. Procedure questions receive the linked handbook sections. |
-| Governance and student support | School → department → programme and head. Department → faculty and labs. Policy or issue → responsible office, contact and escalation process. Residence → allotment, support and fees. | Programme-to-department lookup uses the official programme list. Support and escalation questions receive relevant governance and campus passages. |
+| Governance and student support | School → department → programme and head. Department → faculty and labs. Policy or issue → responsible office, contact and escalation process. Residence → allotment, support and fees. | Programme-to-department lookup uses the official programme list. Support and escalation questions receive relevant governance and campus passages. The exam accommodation deadline lookup cites the deadline and late-request exception from the campus guide and the office assignment from the governance handbook. |
 | Campus life and transport | Society → lead, contact, activities and joining route. Shuttle route → stops, timetable and Transport Desk. Transport and accessibility requests → pass or accommodation procedure. | Published society and route IDs scope the directory lookup. Shared procedures contribute supporting evidence. |
 | Research | Programme and study year → eligibility route. Project → status, lead and lab. Lab → public support. | Exact project IDs, source names, and active participation rules. A named completed project cites its status. |
 | Careers | Programme → graduating cohort → outcome metrics. Degree → internship and placement eligibility. Accepted PPO → placement conduct and exception. | Programme plus graduating year selects the outcome row. Degree and policy references link careers procedures. |
