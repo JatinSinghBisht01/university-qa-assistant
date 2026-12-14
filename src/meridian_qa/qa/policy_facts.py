@@ -29,6 +29,27 @@ def revaluation(part, _context, rows):
     return None
 
 
+def exam_accommodation_deadline(part, _context, rows):
+    if (not re.search(r"\bexam(?:ination|s)?\b", part, re.I)
+            or not re.search(r"\baccommodations?\b", part, re.I)
+            or not re.search(r"\b(?:deadline|how far in advance|how much (?:notice|time)|when .*request)\b", part, re.I)):
+        return None
+    rule = next(passages_matching(rows, r"Request routine exam accommodations", file="Campus"), None)
+    route = next(passages_matching(rows, r"To request academic, examination, housing or transport accommodations",
+                                   file="Campus"), None)
+    office = next(passages_matching(rows, r"^The Accessibility Office coordinates accommodations",
+                                    file="College_Identity"), None)
+    if rule and route and office:
+        deadline = re.search(r"Request routine exam accommodations [^.]+\. The office reviews urgent or late requests individually\.", rule[1])
+        if deadline:
+            return evidence_reply(
+                f"{deadline[0]} [1] Apply through the Accessibility Office using Student Portal > Accessibility "
+                "or by contacting the office directly. [2] [3]",
+                [rule, route, office],
+            )
+    return None
+
+
 def withdrawal_refund(part, _context, rows):
     day = re.search(r"\bday\s+(\d+)\b", part, re.I)
     if day and re.search(r"\bwithdraw\w*\b", part, re.I) and re.search(r"\brefund\w*\b", part, re.I):
@@ -196,7 +217,7 @@ def civil_research_project(part, _context, rows):
 def policy_fact(part, context, rows):
     """Return the first matching policy answer in lookup order."""
     for handler in (
-        revaluation, withdrawal_refund, telemetry_project, fpga_support,
+        revaluation, exam_accommodation_deadline, withdrawal_refund, telemetry_project, fpga_support,
         director_profile, robotics_membership, internship_assessment, access_grant,
         vlsi_admissions, research_integrity, placement_offer, research_circle,
         civil_research_project,

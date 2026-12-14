@@ -2,16 +2,13 @@
 from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime
-import json
 import math
 import re
 import sqlite3
 import struct
-import subprocess
-import tempfile
-from pathlib import Path
 
-from meridian_qa.config import EMBEDDING_HELPER, INDEX
+from meridian_qa.config import INDEX
+from meridian_qa.retrieval.embeddings import OllamaEmbeddings
 
 STOP = set("a an the are is was were do does did has have can could would will what which who when how why me my i we you it its to of or and for in with as on at by from that much about".split())
 
@@ -99,15 +96,14 @@ class Retriever:
         return [self._rows[i].copy() for i in ids]
 
     def _rank_many(self, queries):
-        cache = Path(tempfile.gettempdir()) / "meridian-swift-cache"
-        run = subprocess.run(["swift", "-module-cache-path", str(cache), str(EMBEDDING_HELPER)],
-                             input=json.dumps([query.text for query in queries]), text=True, stdout=subprocess.PIPE, check=True)
-        batch = json.loads(run.stdout)
-        if any(str(batch[key]) != self.meta[key] for key in ("dimension", "revision")):
-            raise ValueError("Query embedding model differs from the index. Rebuild the index.")
+        embedder = OllamaEmbeddings.from_env()
+        embedder.validate_index(self.meta)
+        vectors = embedder.embed([query.text for query in queries], prefix=embedder.prefixes[1])
+        if any(len(vector) != int(self.meta["dimension"]) for vector in vectors):
+            raise RuntimeError("Query embedding dimensions differ from the handbook index. Rebuild and publish the index.")
         ranked = []
         with closing(sqlite3.connect(self.path.as_uri() + "?mode=ro", uri=True)) as db:
-            for search, vector in zip(queries, batch["vectors"], strict=True):
+            for search, vector in zip(queries, vectors, strict=True):
                 norm = math.hypot(*vector)
                 if not norm:
                     raise ValueError("Empty query embedding")
