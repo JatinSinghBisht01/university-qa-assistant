@@ -37,7 +37,7 @@ the current chatbot with its earliest saved replies under the same evaluator.
 
 ## Quickstart
 
-Download `university-qa-assistant-v0.1.0-nomic-498081e.zip` from the
+Download `meridian-vale-v0.1.0.zip` from the
 [v0.1.0 release assets](https://github.com/JatinSinghBisht01/university-qa-assistant/releases/tag/v0.1.0),
 extract it, and run these commands from the extracted project directory. The
 ZIP includes the API, Streamlit UI, dependency lockfile, and published Nomic
