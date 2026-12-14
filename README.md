@@ -37,11 +37,14 @@ the current chatbot with its earliest saved replies under the same evaluator.
 
 ## Quickstart
 
-Run these commands from the repository root. You’ll need uv, Python 3.12 or
-later, and Ollama for handbook embeddings. The checkout includes the published
-handbook index. The embedding path uses HTTP and no longer requires Swift. The older
-`v0.1.0` release still uses Apple embeddings. The Nomic build has been
-verified on macOS. A clean Linux smoke test remains pending.
+Download `university-qa-assistant-v0.1.0-nomic-498081e.zip` from the
+[v0.1.0 release assets](https://github.com/JatinSinghBisht01/university-qa-assistant/releases/tag/v0.1.0),
+extract it, and run these commands from the extracted project directory. The
+ZIP includes the API, Streamlit UI, dependency lockfile, and published Nomic
+handbook index. GitHub’s generated source archives reflect the original tag.
+
+You’ll need uv, Python 3.12 or later, and Ollama. The Nomic build was verified
+on macOS. A clean Linux smoke test remains pending.
 
 1. Install the locked Python dependencies.
 
